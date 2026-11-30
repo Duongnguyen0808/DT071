@@ -1,0 +1,21 @@
+table_group,experiment_or_model,dataset_scope,precision_pct,recall_pct,f1_pct,tp,fp,fn,support,delta_precision_pp_vs_author,delta_recall_pp_vs_author,delta_f1_pp_vs_author,notes
+Table_1_Author_Paper,SDLog_Main_RQ2_Paper_Table5,Android_2k (LOOCV unseen),80.50,89.90,84.90,,,,313,,,,Paper arXiv:2505.14976v1 Table 5 (author did not print TP/FP/FN separately)
+Table_1_Author_Paper,SDLog_Main_RQ2_Paper_Table5_Overall,All 16 datasets (LOOCV unified confusion matrix),94.60,91.20,92.90,,,,30873,,,,Paper Table 5 Overall row (reference only)
+Table_1_Author_Paper,Regex_Baseline_Paper_Table4_IP,All 16 datasets (500 random orders),92.1-93.0,85.1-85.1,88.5-88.9,,,,,,,,Paper Table 4 per-attribute benchmark scope
+Table_1_Author_Paper,Regex_Baseline_Paper_Table4_MAC,All 16 datasets (500 random orders),98.6-98.6,100.0-100.0,99.3-99.3,,,,,,,,Paper Table 4 per-attribute benchmark scope
+Table_1_Author_Paper,Regex_Baseline_Paper_Table4_FilePath,All 16 datasets (500 random orders),66.6-68.4,97.7-98.0,79.3-80.5,,,,,,,,Paper Table 4 per-attribute benchmark scope
+Table_1_Author_Paper,Regex_Baseline_Paper_Table4_ID,All 16 datasets (500 random orders),99.8-99.8,23.5-23.5,38.0-38.0,,,,,,,,Paper Table 4 per-attribute benchmark scope
+Table_1_Author_Paper,Regex_Baseline_Paper_Table4_URL,All 16 datasets (500 random orders),70.6-94.6,9.4-99.2,16.6-95.1,,,,,,,,Paper Table 4 per-attribute benchmark scope
+Table_1_Author_Paper,Regex_Baseline_Paper_Table4_Username,All 16 datasets (500 random orders),36.6-36.6,72.0-72.0,48.5-48.5,,,,,,,,Paper Table 4 per-attribute benchmark scope
+Table_1_Author_Paper,Regex_Baseline_Paper_Table4_Port,All 16 datasets (500 random orders),96.0-96.2,8.1-8.1,15.0-15.0,,,,,,,,Paper Table 4 per-attribute benchmark scope
+Table_1_Author_Paper,Regex_Baseline_Paper_Table4_Configuration,All 16 datasets (500 random orders),19.2-19.2,14.2-14.2,16.3-16.3,,,,,,,,Paper Table 4 per-attribute benchmark scope
+Table_2_Local_Machine,SDLog_Main_RQ2_Local_BestCkpt25500_pmatch_true,Android_2k (LOOCV unseen),91.79,73.93,81.90,190,17,67,274,,,,Exact utils/eval.py logic (p_match=True and p_match=False are identical on Android_2k; 257 GT entities)
+Table_2_Local_Machine,SDLog_Main_RQ2_Local_Attr_ID,Android_2k (B-ID only),91.50,73.20,81.33,183,,67,250,,,,Per-attribute ID breakdown (250 GT B-ID)
+Table_2_Local_Machine,SDLog_Main_RQ2_Local_Attr_PATH,Android_2k (B-PATH only),100.00,100.00,100.00,7,0,0,7,,,,Per-attribute PATH breakdown (7 GT B-PATH)
+Table_2_Local_Machine,Regex_Baseline_Local_EvalPyRule_Min,Android_2k (500 random orders),29.35,68.87,41.16,177,426,80,683,,,,Our Android regex baseline (8 Table 4 patterns, category-aware eval.py rule)
+Table_2_Local_Machine,Regex_Baseline_Local_EvalPyRule_Mean,Android_2k (500 random orders),29.78,70.29,41.83,,,,683,,,,Mean across 500 random regex permutations on Android_2k
+Table_2_Local_Machine,Regex_Baseline_Local_EvalPyRule_Max,Android_2k (500 random orders),30.16,71.60,42.45,184,426,73,683,,,,Best permutation order on Android_2k under eval.py rule
+Table_2_Local_Machine,Regex_Baseline_Local_BinaryOverlap,Android_2k (500 random orders),30.16,71.60,42.45,184,426,73,683,,,,Any regex overlapping sensitive token counts as TP (invariant across 500 orders on Android_2k)
+Table_3_Comparison,SDLog_RQ2_Android_Local_vs_Paper_Table5,Android_2k (LOOCV unseen),91.79 vs 80.50,73.93 vs 89.90,81.90 vs 84.90,190,17,67,274 vs 313,+11.29,-15.97,-3.00,Direct reproduction comparison on Android_2k
+Table_3_Comparison,SDLog_Local_vs_Regex_Local_EvalPyMax,Android_2k (same test & eval rule),91.79 vs 30.16,73.93 vs 71.60,81.90 vs 42.45,190 vs 184,17 vs 426,67 vs 73,274 vs 683,+61.63 (vs Regex Max),+2.33 (vs Regex Max),+39.45 (vs Regex Max),Local SDLog gain over best local regex order on Android_2k
+Table_3_Comparison,SDLog_Local_vs_Regex_Local_EvalPyMin,Android_2k (same test & eval rule),91.79 vs 29.35,73.93 vs 68.87,81.90 vs 41.16,190 vs 177,17 vs 426,67 vs 80,274 vs 683,+62.44 (vs Regex Min),+5.06 (vs Regex Min),+40.74 (vs Regex Min),Local SDLog gain over worst local regex order on Android_2k

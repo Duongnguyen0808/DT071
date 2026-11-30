@@ -1,0 +1,569 @@
+printFreezingDisplayLogsopening	O
+app	O
+wtoken	O
+=	O
+AppWindowToken{9f4ef63	O
+token=Token{a64f992	O
+ActivityRecord{de9231d	O
+u0	O
+com.tencent.qt.qtl/.activity.info.NewsDetailXmlActivity	O
+t761}}},	O
+allDrawn=	O
+false,	O
+startingDisplayed	O
+=	O
+false,	O
+startingMoved	O
+=	O
+false,	O
+isRelaunching	O
+=	O
+false	O
+
+acquire	O
+lock=233570404,	O
+flags=0x1,	O
+tag="View	O
+Lock",	O
+name=com.android.systemui,	O
+ws=null,	O
+uid=10037,	B-ID
+pid=2227	B-ID
+
+ready=true,policy=3,wakefulness=1,wksummary=0x23,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+Skipping	O
+AppWindowToken{df0798e	O
+token=Token{78af589	O
+ActivityRecord{3b04890	O
+u0	O
+com.tencent.qt.qtl/com.tencent.video.player.activity.PlayerActivity	O
+t761}}}	O
+--	O
+going	O
+to	O
+hide	O
+
+visible	O
+is	O
+system.time.showampm	O
+
+mVisiblity.getValue	O
+is	O
+false	O
+
+visible	O
+is	O
+system.charge.show	O
+
+mVisiblity.getValue	O
+is	O
+false	O
+
+visible	O
+is	O
+system.call.count	O
+gt	O
+0	O
+
+mVisiblity.getValue	O
+is	O
+false	O
+
+visible	O
+is	O
+system.message.count	O
+gt	O
+0	O
+
+mVisiblity.getValue	O
+is	O
+false	O
+
+visible	O
+is	O
+system.ownerinfo.show	O
+
+mVisiblity.getValue	O
+is	O
+false	O
+
+release:lock=233570404,	O
+flg=0x0,	O
+tag="View	O
+Lock",	O
+name=com.android.systemui",	O
+ws=null,	O
+uid=10037,	B-ID
+pid=2227	B-ID
+
+ready=true,policy=3,wakefulness=1,wksummary=0x23,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+Skipping	O
+AppWindowToken{df0798e	O
+token=Token{78af589	O
+ActivityRecord{3b04890	O
+u0	O
+com.tencent.qt.qtl/com.tencent.video.player.activity.PlayerActivity	O
+t761}}}	O
+--	O
+going	O
+to	O
+hide	O
+
+updateClipping	O
+isOverlap:false,	O
+getTopPadding=333.0,	O
+Translation=-24.0	O
+
+updateDimmedActivatedHideSensitive	O
+overlap:false	O
+
+getRunningAppProcesses:	O
+caller	O
+10113	O
+does	O
+not	O
+hold	O
+REAL_GET_TASKS;	O
+limiting	O
+output	O
+
+release:lock=189667585,	O
+flg=0x0,	O
+tag="*launch*",	O
+name=android",	O
+ws=WorkSource{10113},	O
+uid=1000,	B-ID
+pid=1702	B-ID
+
+ready=true,policy=3,wakefulness=1,wksummary=0x23,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+setSystemUiVisibility	O
+vis=40000500	O
+mask=ffffffff	O
+oldVal=508	O
+newVal=40000500	O
+diff=40000008	O
+fullscreenStackVis=0	O
+dockedStackVis=0,	O
+fullscreenStackBounds=Rect(0,	O
+0	O
+-	O
+720,	O
+1280),	O
+dockedStackBounds=Rect(0,	O
+0	O
+-	O
+0,	O
+0)	O
+
+cancelAutohide	O
+
+notifyUiVisibilityChanged:vis=0x40000500,	O
+SystemUiVisibility=0x40000500	O
+
+Destroying	O
+surface	O
+Surface(name=SurfaceView	O
+-	O
+com.tencent.qt.qtl/com.tencent.video.player.activity.PlayerActivity)	O
+called	O
+by	O
+com.android.server.wm.WindowStateAnimator.destroyDeferredSurfaceLocked:942	O
+com.android.server.wm.WindowManagerService.performDeferredDestroyWindow:3407	O
+com.android.server.wm.Session.performDeferredDestroy:225	O
+android.view.IWindowSession$Stub.onTransact:398	O
+com.android.server.wm.Session.onTransact:136	O
+android.os.Binder.execTransact:565	O
+<bottom	O
+of	O
+call	O
+stack>	O
+<bottom	O
+of	O
+call	O
+stack>	O
+
+Destroying	O
+surface	O
+Surface(name=com.tencent.qt.qtl/com.tencent.video.player.activity.PlayerActivity)	O
+called	O
+by	O
+com.android.server.wm.WindowStateAnimator.destroySurface:2060	O
+com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:913	O
+com.android.server.wm.WindowState.destroyOrSaveSurface:2201	O
+com.android.server.wm.WindowManagerService.tryStartExitingAnimation:3299	O
+com.android.server.wm.WindowManagerService.relayoutWindow:3179	O
+com.android.server.wm.Session.relayout:215	O
+android.view.IWindowSession$Stub.onTransact:286	O
+com.android.server.wm.Session.onTransact:136	O
+
+release:lock=62617001,	O
+flg=0x0,	O
+tag="WindowManager",	O
+name=android",	O
+ws=WorkSource{10113},	O
+uid=1000,	B-ID
+pid=1702	B-ID
+
+userActivityNoUpdateLocked:	O
+eventTime=261843648,	O
+event=0,	O
+flags=0x1,	O
+uid=1000	B-ID
+
+ready=true,policy=3,wakefulness=1,wksummary=0x1,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+orientation	O
+change	O
+is	O
+complete,	O
+call	O
+stopFreezingDisplayLocked	O
+
+Screen	O
+frozen	O
+for	O
++1s0ms	O
+due	O
+to	O
+Window{ca98d5	O
+u0	O
+com.tencent.qt.qtl/com.tencent.qt.qtl.activity.info.NewsDetailXmlActivity}	O
+
+startAnimation	O
+begin	O
+
+startAnimation	O
+end	O
+
+release:lock=226887582,	O
+flg=0x0,	O
+tag="SCREEN_FROZEN",	O
+name=android",	O
+ws=null,	O
+uid=1000,	B-ID
+pid=1702	B-ID
+
+ready=true,policy=3,wakefulness=1,wksummary=0x1,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+remove(PendingIntent{19abed0:	O
+PendingIntentRecord{a485420	O
+com.tencent.qt.qtl	O
+broadcastIntent}})	O
+changed	O
+bounds;	O
+rebatching	O
+
+rotationForOrientationLw(orient=1,	O
+last=0);	O
+user=0	O
+USER_ROTATION_LOCKED	O
+
+Application	O
+requested	O
+orientation	O
+1,	O
+got	O
+rotation	O
+0	O
+which	O
+has	O
+compatible	O
+metrics	O
+
+acquire	O
+lock=166121161,	O
+flags=0x1,	O
+tag="RILJ_ACK_WL",	O
+name=com.android.phone,	O
+ws=null,	O
+uid=1001,	B-ID
+pid=2626	B-ID
+
+ready=true,policy=3,wakefulness=1,wksummary=0x1,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+ready=true,policy=3,wakefulness=1,wksummary=0x1,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+ready=true,policy=3,wakefulness=1,wksummary=0x1,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+ready=true,policy=3,wakefulness=1,wksummary=0x1,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+ready=true,policy=3,wakefulness=1,wksummary=0x1,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+ready=true,policy=3,wakefulness=1,wksummary=0x1,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+shouldBlockLocation	O
+running	O
+...	O
+
+shouldBlockLocation	O
+ret:false	O
+
+shouldBlockLocation	O
+running	O
+...	O
+
+shouldBlockLocation	O
+ret:false	O
+
+getNeighboringCellInfo	O
+calling	O
+app	O
+is	O
+com.amap.android.ams	O
+
+shouldBlockLocation	O
+running	O
+...	O
+
+shouldBlockLocation	O
+ret:false	O
+
+ready=true,policy=3,wakefulness=1,wksummary=0x1,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+ready=true,policy=3,wakefulness=1,wksummary=0x1,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+shouldBlockLocation	O
+running	O
+...	O
+
+shouldBlockLocation	O
+ret:false	O
+
+ready=true,policy=3,wakefulness=1,wksummary=0x1,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+ready=true,policy=3,wakefulness=1,wksummary=0x1,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+ready=true,policy=3,wakefulness=1,wksummary=0x1,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+ready=true,policy=3,wakefulness=1,wksummary=0x1,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+release:lock=166121161,	O
+flg=0x0,	O
+tag="RILJ_ACK_WL",	O
+name=com.android.phone",	O
+ws=null,	O
+uid=1001,	B-ID
+pid=2626	B-ID
+
+ready=true,policy=3,wakefulness=1,wksummary=0x1,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+shouldBlockLocation	O
+running	O
+...	O
+
+shouldBlockLocation	O
+ret:false	O
+
+release:lock=264232593,	O
+flg=0x0,	O
+tag="AudioMix",	O
+name=audioserver",	O
+ws=null,	O
+uid=1041,	B-ID
+pid=0	B-ID
+
+ready=true,policy=3,wakefulness=1,wksummary=0x0,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+Releasing	O
+suspend	O
+blocker	O
+"PowerManagerService.WakeLocks".	O
+
+HBM	O
+brightnessIn	O
+=38	O
+
+HBM	O
+brightnessOut	O
+=38	O
+
+Animating	O
+brightness:	O
+target=38,	O
+rate=200	O
+
+userActivityNoUpdateLocked:	O
+eventTime=261849942,	O
+event=2,	O
+flags=0x0,	O
+uid=1000	B-ID
+
+ready=true,policy=3,wakefulness=1,wksummary=0x0,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+suspendAutohide	O
+
+interceptKeyTq	O
+keycode=4	O
+interactive=true	O
+keyguardActive=false	O
+policyFlags=2b000002	O
+down	O
+true	O
+canceled	O
+false	O
+
+interceptKeyBeforeQueueing:	O
+key	O
+4	O
+,	O
+result	O
+:	O
+1	O
+
+userActivityNoUpdateLocked:	O
+eventTime=261849949,	O
+event=1,	O
+flags=0x0,	O
+uid=1000	B-ID
+
+ready=true,policy=3,wakefulness=1,wksummary=0x0,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+resumeSuspendedAutohide	O
+
+interceptKeyTq	O
+keycode=4	O
+interactive=true	O
+keyguardActive=false	O
+policyFlags=2b000002	O
+down	O
+false	O
+canceled	O
+false	O
+
+interceptKeyBeforeQueueing:	O
+key	O
+4	O
+,	O
+result	O
+:	O
+1	O
+
+querySoundEffectsEnabled...	O
+
+acquire	O
+lock=189667585,	O
+flags=0x1,	O
+tag="*launch*",	O
+name=android,	O
+ws=WorkSource{10113},	O
+uid=1000,	B-ID
+pid=1702	B-ID
+
+ready=true,policy=3,wakefulness=1,wksummary=0x1,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+Acquiring	O
+suspend	O
+blocker	O
+"PowerManagerService.WakeLocks".	O
+
+Skipping	O
+AppWindowToken{9f4ef63	O
+token=Token{a64f992	O
+ActivityRecord{de9231d	O
+u0	O
+com.tencent.qt.qtl/.activity.info.NewsDetailXmlActivity	O
+t761}}}	O
+--	O
+going	O
+to	O
+hide	O
+
+setSystemUiVisibility	O
+vis=508	O
+mask=ffffffff	O
+oldVal=40000500	O
+newVal=508	O
+diff=40000008	O
+fullscreenStackVis=0	O
+dockedStackVis=0,	O
+fullscreenStackBounds=Rect(0,	O
+0	O
+-	O
+720,	O
+1280),	O
+dockedStackBounds=Rect(0,	O
+0	O
+-	O
+0,	O
+0)	O
+
+cancelAutohide	O
+
+notifyUiVisibilityChanged:vis=0x508,	O
+SystemUiVisibility=0x508	O
+
+Bad	O
+activity	O
+token:	O
+android.os.BinderProxy@2bd79ce	O
+
+java.lang.ClassCastException:	O
+android.os.BinderProxy	O
+cannot	O
+be	O
+cast	O
+to	O
+com.android.server.am.ActivityRecord$Token	O
+
+Skipping	O
+AppWindowToken{9f4ef63	O
+token=Token{a64f992	O
+ActivityRecord{de9231d	O
+u0	O
+com.tencent.qt.qtl/.activity.info.NewsDetailXmlActivity	O
+t761}}}	O
+--	O
+going	O
+to	O
+hide	O
+
+release:lock=189667585,	O
+flg=0x0,	O
+tag="*launch*",	O
+name=android",	O
+ws=WorkSource{10113},	O
+uid=1000,	B-ID
+pid=1702	B-ID
+
+ready=true,policy=3,wakefulness=1,wksummary=0x0,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+
+Releasing	O
+suspend	O
+blocker	O
+"PowerManagerService.WakeLocks".	O
+
+setSystemUiVisibility	O
+vis=40000500	O
+mask=ffffffff	O
+oldVal=508	O
+newVal=40000500	O
+diff=40000008	O
+fullscreenStackVis=0	O
+dockedStackVis=0,	O
+fullscreenStackBounds=Rect(0,	O
+0	O
+-	O
+720,	O
+1280),	O
+dockedStackBounds=Rect(0,	O
+0	O
+-	O
+0,	O
+0)	O
+
+cancelAutohide	O
+
+notifyUiVisibilityChanged:vis=0x40000500,	O
+SystemUiVisibility=0x40000500	O
+
+userActivityNoUpdateLocked:	O
+eventTime=261850777,	O
+event=2,	O
+flags=0x0,	O
+uid=1000	B-ID
+
+ready=true,policy=3,wakefulness=1,wksummary=0x0,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0	O
+

@@ -1,0 +1,1436 @@
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+6725	B-ID
+in	O
+scoreboard	O
+slot	O
+10	O
+
+jk2_init()	O
+Found	O
+child	O
+6726	B-ID
+in	O
+scoreboard	O
+slot	O
+8	O
+
+jk2_init()	O
+Found	O
+child	O
+6728	B-ID
+in	O
+scoreboard	O
+slot	O
+6	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+6736	B-ID
+in	O
+scoreboard	O
+slot	O
+10	O
+
+jk2_init()	O
+Found	O
+child	O
+6733	B-ID
+in	O
+scoreboard	O
+slot	O
+7	O
+
+jk2_init()	O
+Found	O
+child	O
+6734	B-ID
+in	O
+scoreboard	O
+slot	O
+9	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+6738	B-ID
+in	O
+scoreboard	O
+slot	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+6741	B-ID
+in	O
+scoreboard	O
+slot	O
+9	O
+
+jk2_init()	O
+Found	O
+child	O
+6740	B-ID
+in	O
+scoreboard	O
+slot	O
+7	O
+
+jk2_init()	O
+Found	O
+child	O
+6737	B-ID
+in	O
+scoreboard	O
+slot	O
+8	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+7	O
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+7	O
+
+jk2_init()	O
+Found	O
+child	O
+6748	B-ID
+in	O
+scoreboard	O
+slot	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+6744	B-ID
+in	O
+scoreboard	O
+slot	O
+10	O
+
+jk2_init()	O
+Found	O
+child	O
+6745	B-ID
+in	O
+scoreboard	O
+slot	O
+8	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+7	O
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+6750	B-ID
+in	O
+scoreboard	O
+slot	O
+7	O
+
+jk2_init()	O
+Found	O
+child	O
+6751	B-ID
+in	O
+scoreboard	O
+slot	O
+9	O
+
+jk2_init()	O
+Found	O
+child	O
+6752	B-ID
+in	O
+scoreboard	O
+slot	O
+10	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+7	O
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+6754	B-ID
+in	O
+scoreboard	O
+slot	O
+8	O
+
+jk2_init()	O
+Found	O
+child	O
+6755	B-ID
+in	O
+scoreboard	O
+slot	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+6756	B-ID
+in	O
+scoreboard	O
+slot	O
+7	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+7	O
+
+jk2_init()	O
+Found	O
+child	O
+6763	B-ID
+in	O
+scoreboard	O
+slot	O
+10	O
+
+jk2_init()	O
+Found	O
+child	O
+6766	B-ID
+in	O
+scoreboard	O
+slot	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+6767	B-ID
+in	O
+scoreboard	O
+slot	O
+7	O
+
+jk2_init()	O
+Found	O
+child	O
+6765	B-ID
+in	O
+scoreboard	O
+slot	O
+8	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+7	O
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+7	O
+
+jk2_init()	O
+Found	O
+child	O
+6768	B-ID
+in	O
+scoreboard	O
+slot	O
+9	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+8527	B-ID
+in	O
+scoreboard	O
+slot	O
+10	O
+
+jk2_init()	O
+Found	O
+child	O
+8533	B-ID
+in	O
+scoreboard	O
+slot	O
+8	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+8536	B-ID
+in	O
+scoreboard	O
+slot	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+8539	B-ID
+in	O
+scoreboard	O
+slot	O
+7	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+8541	B-ID
+in	O
+scoreboard	O
+slot	O
+9	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+8547	B-ID
+in	O
+scoreboard	O
+slot	O
+10	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+8554	B-ID
+in	O
+scoreboard	O
+slot	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+8553	B-ID
+in	O
+scoreboard	O
+slot	O
+8	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+8560	B-ID
+in	O
+scoreboard	O
+slot	O
+7	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+8565	B-ID
+in	O
+scoreboard	O
+slot	O
+9	O
+
+jk2_init()	O
+Found	O
+child	O
+8573	B-ID
+in	O
+scoreboard	O
+slot	O
+10	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+8584	B-ID
+in	O
+scoreboard	O
+slot	O
+7	O
+
+jk2_init()	O
+Found	O
+child	O
+8587	B-ID
+in	O
+scoreboard	O
+slot	O
+9	O
+
+jk2_init()	O
+Found	O
+child	O
+8603	B-ID
+in	O
+scoreboard	O
+slot	O
+10	O
+
+jk2_init()	O
+Found	O
+child	O
+8605	B-ID
+in	O
+scoreboard	O
+slot	O
+8	O
+
+jk2_init()	O
+Found	O
+child	O
+8764	B-ID
+in	O
+scoreboard	O
+slot	O
+10	O
+
+jk2_init()	O
+Found	O
+child	O
+8765	B-ID
+in	O
+scoreboard	O
+slot	O
+11	O
+
+jk2_init()	O
+Found	O
+child	O
+8763	B-ID
+in	O
+scoreboard	O
+slot	O
+9	O
+
+jk2_init()	O
+Found	O
+child	O
+8744	B-ID
+in	O
+scoreboard	O
+slot	O
+8	O
+
+jk2_init()	O
+Found	O
+child	O
+8743	B-ID
+in	O
+scoreboard	O
+slot	O
+7	O
+
+jk2_init()	O
+Found	O
+child	O
+8738	B-ID
+in	O
+scoreboard	O
+slot	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+8766	B-ID
+in	O
+scoreboard	O
+slot	O
+12	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+7	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+7	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+7	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+7	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+25792	B-ID
+in	O
+scoreboard	O
+slot	O
+6	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+25798	B-ID
+in	O
+scoreboard	O
+slot	O
+7	O
+
+jk2_init()	O
+Found	O
+child	O
+25803	B-ID
+in	O
+scoreboard	O
+slot	O
+8	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+25805	B-ID
+in	O
+scoreboard	O
+slot	O
+9	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+[client	O
+222.166.160.184]	B-NET
+Directory	O
+index	O
+forbidden	O
+by	O
+rule:	O
+/var/www/html/	B-PATH
+
+jk2_init()	O
+Found	O
+child	O
+1000	B-ID
+in	O
+scoreboard	O
+slot	O
+10	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+32347	B-ID
+in	O
+scoreboard	O
+slot	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+32348	B-ID
+in	O
+scoreboard	O
+slot	O
+7	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+32352	B-ID
+in	O
+scoreboard	O
+slot	O
+9	O
+
+jk2_init()	O
+Found	O
+child	O
+32353	B-ID
+in	O
+scoreboard	O
+slot	O
+10	O
+
+jk2_init()	O
+Found	O
+child	O
+32354	B-ID
+in	O
+scoreboard	O
+slot	O
+6	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+7	O
+
+jk2_init()	O
+Found	O
+child	O
+32359	B-ID
+in	O
+scoreboard	O
+slot	O
+9	O
+
+jk2_init()	O
+Found	O
+child	O
+32360	B-ID
+in	O
+scoreboard	O
+slot	O
+11	O
+
+jk2_init()	O
+Found	O
+child	O
+32358	B-ID
+in	O
+scoreboard	O
+slot	O
+8	O
+
+jk2_init()	O
+Found	O
+child	O
+32355	B-ID
+in	O
+scoreboard	O
+slot	O
+7	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+7	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+32388	B-ID
+in	O
+scoreboard	O
+slot	O
+8	O
+
+jk2_init()	O
+Found	O
+child	O
+32387	B-ID
+in	O
+scoreboard	O
+slot	O
+7	O
+
+jk2_init()	O
+Found	O
+child	O
+32386	B-ID
+in	O
+scoreboard	O
+slot	O
+6	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+32389	B-ID
+in	O
+scoreboard	O
+slot	O
+9	O
+
+jk2_init()	O
+Found	O
+child	O
+32391	B-ID
+in	O
+scoreboard	O
+slot	O
+10	O
+
+jk2_init()	O
+Found	O
+child	O
+32390	B-ID
+in	O
+scoreboard	O
+slot	O
+8	O
+
+jk2_init()	O
+Found	O
+child	O
+32392	B-ID
+in	O
+scoreboard	O
+slot	O
+6	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+7	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+7	O
+
+jk2_init()	O
+Found	O
+child	O
+32410	B-ID
+in	O
+scoreboard	O
+slot	O
+7	O
+
+jk2_init()	O
+Found	O
+child	O
+32411	B-ID
+in	O
+scoreboard	O
+slot	O
+9	O
+
+jk2_init()	O
+Found	O
+child	O
+32423	B-ID
+in	O
+scoreboard	O
+slot	O
+9	O
+
+jk2_init()	O
+Found	O
+child	O
+32422	B-ID
+in	O
+scoreboard	O
+slot	O
+8	O
+
+jk2_init()	O
+Found	O
+child	O
+32419	B-ID
+in	O
+scoreboard	O
+slot	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+32421	B-ID
+in	O
+scoreboard	O
+slot	O
+11	O
+
+jk2_init()	O
+Found	O
+child	O
+32420	B-ID
+in	O
+scoreboard	O
+slot	O
+7	O
+
+jk2_init()	O
+Found	O
+child	O
+32424	B-ID
+in	O
+scoreboard	O
+slot	O
+10	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+7	O
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+7	O
+
+jk2_init()	O
+Found	O
+child	O
+32425	B-ID
+in	O
+scoreboard	O
+slot	O
+6	O
+
+workerEnv.init()	O
+ok	O
+/etc/httpd/conf/workers2.properties	B-PATH
+
+mod_jk	O
+child	O
+workerEnv	O
+in	O
+error	O
+state	O
+6	O
+
+jk2_init()	O
+Found	O
+child	O
+32432	B-ID
+in	O
+scoreboard	O
+slot	O
+7	O
+
+jk2_init()	O
+Found	O
+child	O
+32434	B-ID
+in	O
+scoreboard	O
+slot	O
+9	O
+
+jk2_init()	O
+Found	O
+child	O
+32433	B-ID
+in	O
+scoreboard	O
+slot	O
+8	O
+

@@ -1,0 +1,296 @@
+{
+  "dataset": "Android_2k",
+  "num_logs": 2000,
+  "ground_truth_sensitive_tokens": 257,
+  "seed": 42,
+  "num_permutations": 500,
+  "unique_permutations": 498,
+  "category_aware_eval_py_rule": {
+    "min": {
+      "precision_pct": 29.35,
+      "recall_pct": 68.87,
+      "f1_pct": 41.16,
+      "worst_order_example": {
+        "precision_pct": 29.3532,
+        "recall_pct": 68.8716,
+        "f1_pct": 41.1628,
+        "tp": 177,
+        "fp": 426,
+        "fn": 80,
+        "support": 683,
+        "order": [
+          "ID",
+          "URL",
+          "Port",
+          "Configuration",
+          "File path",
+          "Username",
+          "IP",
+          "MAC"
+        ]
+      }
+    },
+    "max": {
+      "precision_pct": 30.16,
+      "recall_pct": 71.6,
+      "f1_pct": 42.45,
+      "best_order_example": {
+        "precision_pct": 30.1639,
+        "recall_pct": 71.5953,
+        "f1_pct": 42.4452,
+        "tp": 184,
+        "fp": 426,
+        "fn": 73,
+        "support": 683,
+        "order": [
+          "ID",
+          "Configuration",
+          "File path",
+          "IP",
+          "URL",
+          "Port",
+          "Username",
+          "MAC"
+        ]
+      }
+    },
+    "mean": {
+      "precision_pct": 29.78,
+      "recall_pct": 70.29,
+      "f1_pct": 41.83
+    }
+  },
+  "binary_any_overlap": {
+    "min": {
+      "precision_pct": 30.16,
+      "recall_pct": 71.6,
+      "f1_pct": 42.45,
+      "worst_order_example": {
+        "precision_pct": 30.1639,
+        "recall_pct": 71.5953,
+        "f1_pct": 42.4452,
+        "tp": 184,
+        "fp": 426,
+        "fn": 73,
+        "support": 683,
+        "order": [
+          "ID",
+          "URL",
+          "Port",
+          "Configuration",
+          "File path",
+          "Username",
+          "IP",
+          "MAC"
+        ]
+      }
+    },
+    "max": {
+      "precision_pct": 30.16,
+      "recall_pct": 71.6,
+      "f1_pct": 42.45,
+      "best_order_example": {
+        "precision_pct": 30.1639,
+        "recall_pct": 71.5953,
+        "f1_pct": 42.4452,
+        "tp": 184,
+        "fp": 426,
+        "fn": 73,
+        "support": 683,
+        "order": [
+          "ID",
+          "URL",
+          "Port",
+          "Configuration",
+          "File path",
+          "Username",
+          "IP",
+          "MAC"
+        ]
+      }
+    },
+    "mean": {
+      "precision_pct": 30.16,
+      "recall_pct": 71.6,
+      "f1_pct": 42.45
+    }
+  },
+  "individual_regex_on_android": {
+    "IP": {
+      "pattern": "(\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b)",
+      "target_category": "NET",
+      "category_aware": {
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 257,
+        "support": 257
+      },
+      "binary_any": {
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 257,
+        "support": 257
+      }
+    },
+    "MAC": {
+      "pattern": "\\b([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})\\b",
+      "target_category": "MAC",
+      "category_aware": {
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 257,
+        "support": 257
+      },
+      "binary_any": {
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 257,
+        "support": 257
+      }
+    },
+    "File path": {
+      "pattern": "(/|)(([\\w.-]+|\\<\\*\\>)/)+([\\w.-]+|\\<\\*\\>)",
+      "target_category": "PATH",
+      "category_aware": {
+        "precision_pct": 5.9322,
+        "recall_pct": 2.7237,
+        "f1_pct": 3.7333,
+        "tp": 7,
+        "fp": 111,
+        "fn": 250,
+        "support": 368
+      },
+      "binary_any": {
+        "precision_pct": 5.9322,
+        "recall_pct": 2.7237,
+        "f1_pct": 3.7333,
+        "tp": 7,
+        "fp": 111,
+        "fn": 250,
+        "support": 368
+      }
+    },
+    "ID": {
+      "pattern": "[uU]id[:|-|=|\\s/]*(\\d+)",
+      "target_category": "ID",
+      "category_aware": {
+        "precision_pct": 80.0905,
+        "recall_pct": 68.8716,
+        "f1_pct": 74.0586,
+        "tp": 177,
+        "fp": 44,
+        "fn": 80,
+        "support": 301
+      },
+      "binary_any": {
+        "precision_pct": 80.0905,
+        "recall_pct": 68.8716,
+        "f1_pct": 74.0586,
+        "tp": 177,
+        "fp": 44,
+        "fn": 80,
+        "support": 301
+      }
+    },
+    "URL": {
+      "pattern": "[A-Za-z\\.]+://[A-Za-z0-9\\.\\/\\+#@:_\\-]+(?<![:\\.])",
+      "target_category": "URL",
+      "category_aware": {
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 257,
+        "support": 257
+      },
+      "binary_any": {
+        "precision_pct": 100.0,
+        "recall_pct": 2.7237,
+        "f1_pct": 5.303,
+        "tp": 7,
+        "fp": 0,
+        "fn": 250,
+        "support": 257
+      }
+    },
+    "Username": {
+      "pattern": "r?[uU]ser[:|-|=|\\s/]*<(\\w+)>|r?[uU]ser[:|-|=|\\s/]*(\\w+)",
+      "target_category": "USER",
+      "category_aware": {
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "tp": 0,
+        "fp": 271,
+        "fn": 257,
+        "support": 528
+      },
+      "binary_any": {
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "tp": 0,
+        "fp": 271,
+        "fn": 257,
+        "support": 528
+      }
+    },
+    "Port": {
+      "pattern": "[pP]ort[=: |:|=|: |\\s/]*(\\d{1,5})",
+      "target_category": "NET",
+      "category_aware": {
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 257,
+        "support": 257
+      },
+      "binary_any": {
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 257,
+        "support": 257
+      }
+    },
+    "Configuration": {
+      "pattern": "size\\s+(\\d+)",
+      "target_category": "CONFIG",
+      "category_aware": {
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 257,
+        "support": 257
+      },
+      "binary_any": {
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 257,
+        "support": 257
+      }
+    }
+  }
+}

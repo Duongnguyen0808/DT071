@@ -1,0 +1,98 @@
+{
+  "paper_table5_android": {
+    "precision_pct": 80.5,
+    "recall_pct": 89.9,
+    "f1_pct": 84.9,
+    "support": 313
+  },
+  "reproduced_pmatch_true": {
+    "p_match": true,
+    "precision": 0.9178743961352657,
+    "recall": 0.7392996108949417,
+    "f1": 0.8189655172413793,
+    "tp": 190,
+    "fp": 17,
+    "fn": 67,
+    "gt_sensitive_entities": 257,
+    "support_non_OO": 274,
+    "exact_or_pmatch_entity_acc": 0.7392996108949417,
+    "per_attribute_report": {
+      "ID": {
+        "precision": 0.915,
+        "recall": 0.732,
+        "f1-score": 0.8133333333333334,
+        "support": 250.0
+      },
+      "PATH": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 7.0
+      },
+      "micro avg": {
+        "precision": 0.9178743961352657,
+        "recall": 0.7392996108949417,
+        "f1-score": 0.8189655172413793,
+        "support": 257.0
+      },
+      "macro avg": {
+        "precision": 0.9575,
+        "recall": 0.866,
+        "f1-score": 0.9066666666666667,
+        "support": 257.0
+      },
+      "weighted avg": {
+        "precision": 0.9173151750972762,
+        "recall": 0.7392996108949417,
+        "f1-score": 0.8184176394293127,
+        "support": 257.0
+      }
+    },
+    "eval_stdout": "* Please ignore the class `O`, we did not count it in the report.\n               precision    recall  f1-score   support\n\n          ID      0.915     0.732     0.813       250\n        PATH      1.000     1.000     1.000         7\n\n   micro avg      0.918     0.739     0.819       257\n   macro avg      0.958     0.866     0.907       257\nweighted avg      0.917     0.739     0.818       257\n\nConfusion Matrix:\n [[  183    67     0]\n [   17 10523     0]\n [    0     0     7]]\nAccuracy:\n 0.7392996108949417\n\nBinary results (Sensitive or not):\n\nOut of the predicted pieces of sensitive info, what portion is real sensitive:\n Precision (TP/TP+FP): 0.9178743961352657\nOut of all the sensitive information in the log, what portion is detected:\n Recall (TP/TP+FN): 0.7392996108949417\nF1 score of sensitive information:\n F1 (2*prec*rec/(prec+rec)): 0.8189655172413793\n"
+  },
+  "reproduced_pmatch_false_strict": {
+    "p_match": false,
+    "precision": 0.9178743961352657,
+    "recall": 0.7392996108949417,
+    "f1": 0.8189655172413793,
+    "tp": 190,
+    "fp": 17,
+    "fn": 67,
+    "gt_sensitive_entities": 257,
+    "support_non_OO": 274,
+    "exact_or_pmatch_entity_acc": 0.7392996108949417,
+    "per_attribute_report": {
+      "ID": {
+        "precision": 0.915,
+        "recall": 0.732,
+        "f1-score": 0.8133333333333334,
+        "support": 250.0
+      },
+      "PATH": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 7.0
+      },
+      "micro avg": {
+        "precision": 0.9178743961352657,
+        "recall": 0.7392996108949417,
+        "f1-score": 0.8189655172413793,
+        "support": 257.0
+      },
+      "macro avg": {
+        "precision": 0.9575,
+        "recall": 0.866,
+        "f1-score": 0.9066666666666667,
+        "support": 257.0
+      },
+      "weighted avg": {
+        "precision": 0.9173151750972762,
+        "recall": 0.7392996108949417,
+        "f1-score": 0.8184176394293127,
+        "support": 257.0
+      }
+    },
+    "eval_stdout": "* Please ignore the class `O`, we did not count it in the report.\n               precision    recall  f1-score   support\n\n          ID      0.915     0.732     0.813       250\n        PATH      1.000     1.000     1.000         7\n\n   micro avg      0.918     0.739     0.819       257\n   macro avg      0.958     0.866     0.907       257\nweighted avg      0.917     0.739     0.818       257\n\nConfusion Matrix:\n [[  183    67     0]\n [   17 10523     0]\n [    0     0     7]]\nAccuracy:\n 0.7392996108949417\n\nBinary results (Sensitive or not):\n\nOut of the predicted pieces of sensitive info, what portion is real sensitive:\n Precision (TP/TP+FP): 0.9178743961352657\nOut of all the sensitive information in the log, what portion is detected:\n Recall (TP/TP+FN): 0.7392996108949417\nF1 score of sensitive information:\n F1 (2*prec*rec/(prec+rec)): 0.8189655172413793\n"
+  }
+}

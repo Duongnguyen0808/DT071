@@ -1,0 +1,227 @@
+{
+  "target": "OpenSSH",
+  "model_type": "modified",
+  "config": {
+    "target": "OpenSSH",
+    "model_type": "modified",
+    "epochs": 2.0,
+    "rq3_epochs": 2,
+    "rq3_lr": 2e-05,
+    "batch_size": 8,
+    "eval_batch_size": 32,
+    "lr": 5e-05,
+    "eval_steps": 1000,
+    "max_length": 256,
+    "sensitive_weight": 2.5,
+    "focal_gamma": 1.5,
+    "bilstm_hidden": 256,
+    "seed": 42,
+    "run_rq3": true,
+    "eval_only": false,
+    "auto_resume": true
+  },
+  "best_checkpoint": "C:\\Users\\duong\\Hoc\\ATTTVBM\\sdlog_final_dt071\\runs\\OpenSSH_modified\\checkpoints\\checkpoint-5000",
+  "best_val_loss": 0.0022211663890630007,
+  "peak_gpu_memory_mb": 4393.49,
+  "elapsed_sec": 1260.4,
+  "rq2_pmatch_true": {
+    "p_match": true,
+    "precision_pct": 98.97,
+    "recall_pct": 75.14,
+    "f1_pct": 85.42,
+    "tp": 3733,
+    "fp": 39,
+    "fn": 1235,
+    "gt_sensitive_entities": 4968,
+    "support": 5007,
+    "official_accuracy": 0.7514090177133655,
+    "per_attribute": {
+      "ID": {
+        "precision_pct": 100.0,
+        "recall_pct": 100.0,
+        "f1_pct": 100.0,
+        "support": 1009
+      },
+      "NET": {
+        "precision_pct": 98.36,
+        "recall_pct": 83.17,
+        "f1_pct": 90.13,
+        "support": 2817
+      },
+      "USER": {
+        "precision_pct": 100.0,
+        "recall_pct": 33.36,
+        "f1_pct": 50.03,
+        "support": 1142
+      }
+    },
+    "eval_stdout": "* Please ignore the class `O`, we did not count it in the report.\n               precision    recall  f1-score   support\n\n          ID      1.000     1.000     1.000      1009\n         NET      0.984     0.832     0.901      2817\n        USER      1.000     0.334     0.500      1142\n\n   micro avg      0.990     0.751     0.854      4968\n   macro avg      0.995     0.722     0.801      4968\nweighted avg      0.991     0.751     0.829      4968\n\nConfusion Matrix:\n [[ 1009     0     0     0]\n [    0  2343   474     0]\n [    0    39 12109     0]\n [    0     0   761   381]]\nAccuracy:\n 0.7514090177133655\n\nBinary results (Sensitive or not):\n\nOut of the predicted pieces of sensitive info, what portion is real sensitive:\n Precision (TP/TP+FP): 0.98966065747614\nOut of all the sensitive information in the log, what portion is detected:\n Recall (TP/TP+FN): 0.7514090177133655\nF1 score of sensitive information:\n F1 (2*prec*rec/(prec+rec)): 0.8542334096109839\n"
+  },
+  "rq2_pmatch_false": {
+    "p_match": false,
+    "precision_pct": 98.97,
+    "recall_pct": 75.14,
+    "f1_pct": 85.42,
+    "tp": 3733,
+    "fp": 39,
+    "fn": 1235,
+    "gt_sensitive_entities": 4968,
+    "support": 5007,
+    "official_accuracy": 0.7514090177133655,
+    "per_attribute": {
+      "ID": {
+        "precision_pct": 100.0,
+        "recall_pct": 100.0,
+        "f1_pct": 100.0,
+        "support": 1009
+      },
+      "NET": {
+        "precision_pct": 98.36,
+        "recall_pct": 83.17,
+        "f1_pct": 90.13,
+        "support": 2817
+      },
+      "USER": {
+        "precision_pct": 100.0,
+        "recall_pct": 33.36,
+        "f1_pct": 50.03,
+        "support": 1142
+      }
+    },
+    "eval_stdout": "* Please ignore the class `O`, we did not count it in the report.\n               precision    recall  f1-score   support\n\n          ID      1.000     1.000     1.000      1009\n         NET      0.984     0.832     0.901      2817\n        USER      1.000     0.334     0.500      1142\n\n   micro avg      0.990     0.751     0.854      4968\n   macro avg      0.995     0.722     0.801      4968\nweighted avg      0.991     0.751     0.829      4968\n\nConfusion Matrix:\n [[ 1009     0     0     0]\n [    0  2343   474     0]\n [    0    39 12109     0]\n [    0     0   761   381]]\nAccuracy:\n 0.7514090177133655\n\nBinary results (Sensitive or not):\n\nOut of the predicted pieces of sensitive info, what portion is real sensitive:\n Precision (TP/TP+FP): 0.98966065747614\nOut of all the sensitive information in the log, what portion is detected:\n Recall (TP/TP+FN): 0.7514090177133655\nF1 score of sensitive information:\n F1 (2*prec*rec/(prec+rec)): 0.8542334096109839\n"
+  },
+  "rq3": {
+    "0_shot_on_1900": {
+      "p_match": true,
+      "precision_pct": 99.05,
+      "recall_pct": 75.11,
+      "f1_pct": 85.43,
+      "tp": 3528,
+      "fp": 34,
+      "fn": 1169,
+      "gt_sensitive_entities": 4697,
+      "support": 4731,
+      "official_accuracy": 0.7511177347242921,
+      "per_attribute": {
+        "ID": {
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "f1_pct": 100.0,
+          "support": 951
+        },
+        "NET": {
+          "precision_pct": 98.49,
+          "recall_pct": 83.14,
+          "f1_pct": 90.17,
+          "support": 2669
+        },
+        "USER": {
+          "precision_pct": 100.0,
+          "recall_pct": 33.24,
+          "f1_pct": 49.9,
+          "support": 1077
+        }
+      },
+      "eval_stdout": "* Please ignore the class `O`, we did not count it in the report.\n               precision    recall  f1-score   support\n\n          ID      1.000     1.000     1.000       951\n         NET      0.985     0.831     0.902      2669\n        USER      1.000     0.332     0.499      1077\n\n   micro avg      0.990     0.751     0.854      4697\n   macro avg      0.995     0.721     0.800      4697\nweighted avg      0.991     0.751     0.829      4697\n\nConfusion Matrix:\n [[  951     0     0     0]\n [    0  2219   450     0]\n [    0    34 11522     0]\n [    0     0   719   358]]\nAccuracy:\n 0.7511177347242921\n\nBinary results (Sensitive or not):\n\nOut of the predicted pieces of sensitive info, what portion is real sensitive:\n Precision (TP/TP+FP): 0.9904548006737788\nOut of all the sensitive information in the log, what portion is detected:\n Recall (TP/TP+FN): 0.7511177347242921\nF1 score of sensitive information:\n F1 (2*prec*rec/(prec+rec)): 0.8543407192154013\n"
+    },
+    "20_shot_on_1900": {
+      "p_match": true,
+      "precision_pct": 99.98,
+      "recall_pct": 92.06,
+      "f1_pct": 95.85,
+      "tp": 4324,
+      "fp": 1,
+      "fn": 373,
+      "gt_sensitive_entities": 4697,
+      "support": 4698,
+      "official_accuracy": 0.9205876091121993,
+      "per_attribute": {
+        "ID": {
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "f1_pct": 100.0,
+          "support": 951
+        },
+        "NET": {
+          "precision_pct": 100.0,
+          "recall_pct": 97.0,
+          "f1_pct": 98.48,
+          "support": 2669
+        },
+        "USER": {
+          "precision_pct": 99.87,
+          "recall_pct": 72.79,
+          "f1_pct": 84.21,
+          "support": 1077
+        }
+      },
+      "eval_stdout": "* Please ignore the class `O`, we did not count it in the report.\n               precision    recall  f1-score   support\n\n          ID      1.000     1.000     1.000       951\n         NET      1.000     0.970     0.985      2669\n        USER      0.999     0.728     0.842      1077\n\n   micro avg      1.000     0.921     0.959      4697\n   macro avg      1.000     0.899     0.942      4697\nweighted avg      1.000     0.921     0.955      4697\n\nConfusion Matrix:\n [[  951     0     0     0]\n [    0  2589    80     0]\n [    0     0 11555     1]\n [    0     0   293   784]]\nAccuracy:\n 0.9205876091121993\n\nBinary results (Sensitive or not):\n\nOut of the predicted pieces of sensitive info, what portion is real sensitive:\n Precision (TP/TP+FP): 0.9997687861271676\nOut of all the sensitive information in the log, what portion is detected:\n Recall (TP/TP+FN): 0.9205876091121993\nF1 score of sensitive information:\n F1 (2*prec*rec/(prec+rec)): 0.958545776989581\n"
+    },
+    "50_shot_on_1900": {
+      "p_match": true,
+      "precision_pct": 99.98,
+      "recall_pct": 96.19,
+      "f1_pct": 98.05,
+      "tp": 4518,
+      "fp": 1,
+      "fn": 179,
+      "gt_sensitive_entities": 4697,
+      "support": 4698,
+      "official_accuracy": 0.9618905684479455,
+      "per_attribute": {
+        "ID": {
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "f1_pct": 100.0,
+          "support": 951
+        },
+        "NET": {
+          "precision_pct": 100.0,
+          "recall_pct": 97.0,
+          "f1_pct": 98.48,
+          "support": 2669
+        },
+        "USER": {
+          "precision_pct": 99.9,
+          "recall_pct": 90.81,
+          "f1_pct": 95.14,
+          "support": 1077
+        }
+      },
+      "eval_stdout": "* Please ignore the class `O`, we did not count it in the report.\n               precision    recall  f1-score   support\n\n          ID      1.000     1.000     1.000       951\n         NET      1.000     0.970     0.985      2669\n        USER      0.999     0.908     0.951      1077\n\n   micro avg      1.000     0.962     0.980      4697\n   macro avg      1.000     0.959     0.979      4697\nweighted avg      1.000     0.962     0.980      4697\n\nConfusion Matrix:\n [[  951     0     0     0]\n [    0  2589    80     0]\n [    0     0 11555     1]\n [    0     0    99   978]]\nAccuracy:\n 0.9618905684479455\n\nBinary results (Sensitive or not):\n\nOut of the predicted pieces of sensitive info, what portion is real sensitive:\n Precision (TP/TP+FP): 0.9997787121044479\nOut of all the sensitive information in the log, what portion is detected:\n Recall (TP/TP+FN): 0.9618905684479455\nF1 score of sensitive information:\n F1 (2*prec*rec/(prec+rec)): 0.98046875\n"
+    },
+    "100_shot_on_1900": {
+      "p_match": true,
+      "precision_pct": 100.0,
+      "recall_pct": 97.93,
+      "f1_pct": 98.96,
+      "tp": 4600,
+      "fp": 0,
+      "fn": 97,
+      "gt_sensitive_entities": 4697,
+      "support": 4697,
+      "official_accuracy": 0.9793485203321269,
+      "per_attribute": {
+        "ID": {
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "f1_pct": 100.0,
+          "support": 951
+        },
+        "NET": {
+          "precision_pct": 100.0,
+          "recall_pct": 97.0,
+          "f1_pct": 98.48,
+          "support": 2669
+        },
+        "USER": {
+          "precision_pct": 100.0,
+          "recall_pct": 98.42,
+          "f1_pct": 99.2,
+          "support": 1077
+        }
+      },
+      "eval_stdout": "* Please ignore the class `O`, we did not count it in the report.\n               precision    recall  f1-score   support\n\n          ID      1.000     1.000     1.000       951\n         NET      1.000     0.970     0.985      2669\n        USER      1.000     0.984     0.992      1077\n\n   micro avg      1.000     0.979     0.990      4697\n   macro avg      1.000     0.985     0.992      4697\nweighted avg      1.000     0.979     0.990      4697\n\nConfusion Matrix:\n [[  951     0     0     0]\n [    0  2589    80     0]\n [    0     0 11556     0]\n [    0     0    17  1060]]\nAccuracy:\n 0.9793485203321269\n\nBinary results (Sensitive or not):\n\nOut of the predicted pieces of sensitive info, what portion is real sensitive:\n Precision (TP/TP+FP): 1.0\nOut of all the sensitive information in the log, what portion is detected:\n Recall (TP/TP+FN): 0.9793485203321269\nF1 score of sensitive information:\n F1 (2*prec*rec/(prec+rec)): 0.989566526836614\n"
+    }
+  }
+}

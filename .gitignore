@@ -1,0 +1,36 @@
+# Python & virtual environment
+.venv_sdlog/
+__pycache__/
+*.pyc
+*.pyo
+
+# Upstream cloned repository (clone separately: https://github.com/mooselab/SDLog, commit 11ded5ab3794bf9970cae4e71f0f1fedce7c1d2e)
+SDLog/
+archive.zip
+Almasah2025_Kubernetes_PII_Application_Logs.pdf
+Assal2025JCyberSec.pdf
+dsdetai.xlsx
+
+# Large model weights, checkpoints, optimizer states (>100MB GitHub limit)
+*.safetensors
+*.bin
+*.pt
+*.pth
+checkpoints/
+best_model/
+best_dt071_model/
+rq3_best_100/
+rq3_ft_*/
+rq3_tune_*/
+eval_tmp/
+rq3_eval_tmp/
+_bench_tmp/
+smoke_tmp/
+smoke_train_out/
+logs/
+
+# Regenerable LOOCV splits and synthetic unredacted secret inputs (regenerate with dt071_generate_app_logs.py)
+sdlog_rq2_android/data/
+sdlog_final_dt071/runs/*/data/
+sdlog_final_dt071/runs/*/rq3_data/
+sdlog_final_dt071/dt071_app_data/

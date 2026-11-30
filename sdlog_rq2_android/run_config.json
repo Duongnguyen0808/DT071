@@ -1,0 +1,125 @@
+{
+  "base_model": "microsoft/codebert-base",
+  "seed": 42,
+  "val_ratio_per_train_dataset": 0.1,
+  "split_summary": {
+    "Android_2k.log_structured.txt": {
+      "role": "test",
+      "count": 2000
+    },
+    "Apache_2k.log_structured.txt": {
+      "role": "train+val",
+      "train": 1800,
+      "val": 200
+    },
+    "BGL_2k.log_structured.txt": {
+      "role": "train+val",
+      "train": 1800,
+      "val": 200
+    },
+    "HDFS_2k.log_structured.txt": {
+      "role": "train+val",
+      "train": 1800,
+      "val": 200
+    },
+    "HPC_2k.log_structured.txt": {
+      "role": "train+val",
+      "train": 1800,
+      "val": 200
+    },
+    "Hadoop_2k.log_structured.txt": {
+      "role": "train+val",
+      "train": 1800,
+      "val": 200
+    },
+    "HealthApp_2k.log_structured.txt": {
+      "role": "train+val",
+      "train": 1800,
+      "val": 200
+    },
+    "Linux_2k.log_structured.txt": {
+      "role": "train+val",
+      "train": 1800,
+      "val": 200
+    },
+    "Mac_2k.log_structured.txt": {
+      "role": "train+val",
+      "train": 1800,
+      "val": 200
+    },
+    "OpenSSH_2k.log_structured.txt": {
+      "role": "train+val",
+      "train": 1800,
+      "val": 200
+    },
+    "OpenStack_2k.log_structured.txt": {
+      "role": "train+val",
+      "train": 1800,
+      "val": 200
+    },
+    "Proxifier_2k.log_structured.txt": {
+      "role": "train+val",
+      "train": 1800,
+      "val": 200
+    },
+    "Spark_2k.log_structured.txt": {
+      "role": "train+val",
+      "train": 1800,
+      "val": 200
+    },
+    "Thunderbird_2k.log_structured.txt": {
+      "role": "train+val",
+      "train": 1800,
+      "val": 200
+    },
+    "Windows_2k.log_structured.txt": {
+      "role": "train+val",
+      "train": 1800,
+      "val": 200
+    },
+    "Zookeeper_2k.log_structured.txt": {
+      "role": "train+val",
+      "train": 1800,
+      "val": 200
+    }
+  },
+  "label_list": [
+    "B-CONFIG",
+    "B-ID",
+    "B-MAC",
+    "B-NET",
+    "B-PATH",
+    "B-URL",
+    "B-USER",
+    "O"
+  ],
+  "training_args": {
+    "loss": "CrossEntropyLoss (AutoModelForTokenClassification)",
+    "optimizer": "AdamW",
+    "learning_rate": 5e-05,
+    "weight_decay": 0.01,
+    "num_train_epochs": 2,
+    "lr_scheduler_type": "linear",
+    "eval_strategy": "steps",
+    "eval_steps": 300,
+    "save_strategy": "steps",
+    "save_steps": 300,
+    "load_best_model_at_end": true,
+    "metric_for_best_model": "eval_loss",
+    "per_device_train_batch_size": 2,
+    "per_device_eval_batch_size": 32
+  },
+  "environment": {
+    "python": "3.13.15",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.7.0+cu126",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "peak_gpu_memory_mb": 2412.99
+  },
+  "train_runtime_sec": 5470.1619,
+  "total_wall_time_sec": 5500.72,
+  "best_model_checkpoint": "c:\\Users\\duong\\Hoc\\ATTTVBM\\sdlog_rq2_android\\checkpoints\\checkpoint-25500",
+  "best_val_loss": 0.002420529955998063,
+  "resumed_from_checkpoint": "c:\\Users\\duong\\Hoc\\ATTTVBM\\sdlog_rq2_android\\checkpoints\\checkpoint-13200"
+}

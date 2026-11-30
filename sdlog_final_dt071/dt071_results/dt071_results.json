@@ -1,0 +1,147 @@
+{
+  "dataset": "DT071 Structured JSON App Logs (train=200, val=100, unseen test=700)",
+  "source_checkpoint": "c:\\Users\\duong\\Hoc\\ATTTVBM\\sdlog_final_dt071\\runs\\Android_modified\\best_model",
+  "regex_baseline": {
+    "precision_pct": 82.46,
+    "recall_pct": 90.15,
+    "f1_pct": 86.13,
+    "tp": 2224,
+    "fp": 473,
+    "fn": 243,
+    "support": 2940,
+    "secret_recall_pct": 100.0,
+    "false_redaction_rate_pct": 9.4657,
+    "latency_ms_per_log": 0.0718
+  },
+  "zero_shot_modified_sdlog": {
+    "p_match": true,
+    "precision_pct": 100.0,
+    "recall_pct": 45.07,
+    "f1_pct": 62.14,
+    "tp": 1112,
+    "fp": 0,
+    "fn": 1355,
+    "gt_sensitive_entities": 2467,
+    "support": 2467,
+    "official_accuracy": 0.45074989866234294,
+    "per_attribute": {
+      "CONFIG": {
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "support": 126
+      },
+      "ID": {
+        "precision_pct": 100.0,
+        "recall_pct": 70.74,
+        "f1_pct": 82.86,
+        "support": 475
+      },
+      "NET": {
+        "precision_pct": 100.0,
+        "recall_pct": 85.78,
+        "f1_pct": 92.34,
+        "support": 232
+      },
+      "PATH": {
+        "precision_pct": 100.0,
+        "recall_pct": 100.0,
+        "f1_pct": 100.0,
+        "support": 241
+      },
+      "SECRET": {
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "support": 941
+      },
+      "URL": {
+        "precision_pct": 100.0,
+        "recall_pct": 100.0,
+        "f1_pct": 100.0,
+        "support": 227
+      },
+      "USER": {
+        "precision_pct": 100.0,
+        "recall_pct": 48.44,
+        "f1_pct": 65.27,
+        "support": 225
+      }
+    },
+    "eval_stdout": "* Please ignore the class `O`, we did not count it in the report.\n               precision    recall  f1-score   support\n\n      CONFIG      0.000     0.000     0.000       126\n          ID      1.000     0.707     0.829       475\n         NET      1.000     0.858     0.923       232\n        PATH      1.000     1.000     1.000       241\n      SECRET      0.000     0.000     0.000       941\n         URL      1.000     1.000     1.000       227\n        USER      1.000     0.484     0.653       225\n\n   micro avg      1.000     0.451     0.621      2467\n   macro avg      0.714     0.579     0.629      2467\nweighted avg      0.567     0.451     0.496      2467\n\nConfusion Matrix:\n [[   0    0    0  126    0    0    0    0]\n [   0  336    0  139    0    0    0    0]\n [   0    0  199   33    0    0    0    0]\n [   0    0    0 4997    0    0    0    0]\n [   0    0    0    0  241    0    0    0]\n [   0    0    0  941    0    0    0    0]\n [   0    0    0    0    0    0  227    0]\n [   0    0    0  116    0    0    0  109]]\nAccuracy:\n 0.45074989866234294\n\nBinary results (Sensitive or not):\n\nOut of the predicted pieces of sensitive info, what portion is real sensitive:\n Precision (TP/TP+FP): 1.0\nOut of all the sensitive information in the log, what portion is detected:\n Recall (TP/TP+FN): 0.45074989866234294\nF1 score of sensitive information:\n F1 (2*prec*rec/(prec+rec)): 0.6214026264319642\n",
+    "secret_recall_pct": 0.0,
+    "secret_leakage_pct": 100.0,
+    "false_redaction_rate_pct": 0.0,
+    "o_false_positives": 0,
+    "o_total": 4997
+  },
+  "finetuned_dt071_modified_sdlog": {
+    "p_match": true,
+    "precision_pct": 98.18,
+    "recall_pct": 98.34,
+    "f1_pct": 98.26,
+    "tp": 2426,
+    "fp": 45,
+    "fn": 41,
+    "gt_sensitive_entities": 2467,
+    "support": 2512,
+    "official_accuracy": 0.9833806242399675,
+    "per_attribute": {
+      "CONFIG": {
+        "precision_pct": 100.0,
+        "recall_pct": 100.0,
+        "f1_pct": 100.0,
+        "support": 126
+      },
+      "ID": {
+        "precision_pct": 100.0,
+        "recall_pct": 100.0,
+        "f1_pct": 100.0,
+        "support": 475
+      },
+      "NET": {
+        "precision_pct": 100.0,
+        "recall_pct": 100.0,
+        "f1_pct": 100.0,
+        "support": 232
+      },
+      "PATH": {
+        "precision_pct": 100.0,
+        "recall_pct": 100.0,
+        "f1_pct": 100.0,
+        "support": 241
+      },
+      "SECRET": {
+        "precision_pct": 95.43,
+        "recall_pct": 99.79,
+        "f1_pct": 97.56,
+        "support": 941
+      },
+      "URL": {
+        "precision_pct": 100.0,
+        "recall_pct": 100.0,
+        "f1_pct": 100.0,
+        "support": 227
+      },
+      "USER": {
+        "precision_pct": 100.0,
+        "recall_pct": 82.67,
+        "f1_pct": 90.51,
+        "support": 225
+      }
+    },
+    "eval_stdout": "* Please ignore the class `O`, we did not count it in the report.\n               precision    recall  f1-score   support\n\n      CONFIG      1.000     1.000     1.000       126\n          ID      1.000     1.000     1.000       475\n         NET      1.000     1.000     1.000       232\n        PATH      1.000     1.000     1.000       241\n      SECRET      0.954     0.998     0.976       941\n         URL      1.000     1.000     1.000       227\n        USER      1.000     0.827     0.905       225\n\n   micro avg      0.982     0.983     0.983      2467\n   macro avg      0.993     0.975     0.983      2467\nweighted avg      0.983     0.983     0.982      2467\n\nConfusion Matrix:\n [[ 126    0    0    0    0    0    0    0]\n [   0  475    0    0    0    0    0    0]\n [   0    0  232    0    0    0    0    0]\n [   0    0    0 4952    0   45    0    0]\n [   0    0    0    0  241    0    0    0]\n [   0    0    0    2    0  939    0    0]\n [   0    0    0    0    0    0  227    0]\n [   0    0    0   39    0    0    0  186]]\nAccuracy:\n 0.9833806242399675\n\nBinary results (Sensitive or not):\n\nOut of the predicted pieces of sensitive info, what portion is real sensitive:\n Precision (TP/TP+FP): 0.981788749494132\nOut of all the sensitive information in the log, what portion is detected:\n Recall (TP/TP+FN): 0.9833806242399675\nF1 score of sensitive information:\n F1 (2*prec*rec/(prec+rec)): 0.9825840421223168\n",
+    "secret_recall_pct": 99.79,
+    "secret_leakage_pct": 0.21,
+    "false_redaction_rate_pct": 0.9005,
+    "o_false_positives": 45,
+    "o_total": 4997
+  },
+  "json_redaction_pipeline": {
+    "num_logs": 700,
+    "total_pipeline_ms": 11144.49,
+    "latency_ms_per_log_bs1": 15.921,
+    "throughput_logs_per_sec": 62.81,
+    "output_jsonl": "c:\\Users\\duong\\Hoc\\ATTTVBM\\sdlog_final_dt071\\dt071_results\\redacted_test_logs.jsonl"
+  }
+}
