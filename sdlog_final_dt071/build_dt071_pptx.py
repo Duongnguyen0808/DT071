@@ -24,7 +24,7 @@ ROW_ALT = RGBColor(0xF8, 0xFA, 0xFC)
 HILITE = RGBColor(0xDB, 0xEA, 0xFE)
 GREEN = RGBColor(0x15, 0x80, 0x3D)
 
-TOTAL_SLIDES = 22
+TOTAL_SLIDES = 23
 prs = Presentation()
 prs.slide_width = Inches(13.333)
 prs.slide_height = Inches(7.5)
@@ -479,7 +479,28 @@ add_picture_fit(s18, os.path.join(ASSETS, "fig8_paired_bootstrap.png"), 0.55, 3.
 add_caption(s18, "Hình 8: Toàn bộ 4 khoảng tin cậy 95% CI tách biệt hoàn toàn khỏi mốc 0 (p = 0.0001), khẳng định độ vượt trội có ý nghĩa thống kê chặt chẽ.")
 
 # ==============================================================================
-# SLIDE 19: 4. PHÂN TÍCH LỖI THỰC TẾ (ERROR ANALYSIS)
+# SLIDE 19: 4. ỔN ĐỊNH 3 SEEDS {11, 22, 33} & ĐÁNH ĐỔI HIỆU NĂNG VS TỐC ĐỘ
+# ==============================================================================
+s19_seed = prs.slides.add_slide(blank_layout)
+add_chrome(s19_seed, "4. Kết quả thực nghiệm", "Đánh giá độ ổn định qua 3 Seeds {11, 22, 33} & Hiệu năng vs Tốc độ trên RTX 3050")
+add_table(
+    s19_seed, 0.45, 1.46, 12.43, 2.05,
+    headers=["Phương pháp (train từ đầu 200 log, 3 seeds)", "#Params", "F1 (Mean±Std)", "Secret Recall", "FRR (Che nhầm)", "Tốc độ (ms/log)", "Peak VRAM"],
+    rows=[
+        ["Regex Baseline (tất định)", "—", "86.13%", "100.00%", "9.47%", "0.08 ms", "0 MB"],
+        ["DistilRoBERTa (6-layer nhẹ)", "81.53M", "92.04 ± 1.39%", "81.93 ± 5.98%", "4.17 ± 0.83%", "18.48 ms", "1,580 MB"],
+        ["CodeBERT gốc (Vanilla SDLog)", "124.06M", "92.80 ± 0.66%", "87.57 ± 0.00%", "4.00 ± 0.97%", "44.33 ms", "2,391 MB"],
+        ["Modified SDLog (from scratch, peak 94.96%)", "126.56M", "91.55 ± 3.02%", "87.57 ± 0.00%", "3.82 ± 1.80%", "26.92 ms", "2,444 MB"],
+    ],
+    col_widths=[3.65, 1.05, 1.65, 1.60, 1.55, 1.50, 1.43],
+    font_size=10,
+    highlight_rows={3},
+)
+add_picture_fit(s19_seed, os.path.join(ASSETS, "fig9_seed_stability_overhead.png"), 0.50, 3.58, 12.33, 2.90)
+add_caption(s19_seed, "Hình 9: Train từ đầu trên 200 log chỉ đạt ~91.6–92.8% F1, chứng minh Transfer Learning từ LogHub (32K log → 98.26% F1, 99.79% Secret Recall) mang tính quyết định.")
+
+# ==============================================================================
+# SLIDE 20: 4. PHÂN TÍCH LỖI THỰC TẾ (ERROR ANALYSIS)
 # ==============================================================================
 s19 = prs.slides.add_slide(blank_layout)
 add_chrome(s19, "4. Kết quả thực nghiệm", "Phân tích lỗi thực tế (Error Analysis) trên DT071 và LogHub")
@@ -534,7 +555,7 @@ for i, ref in enumerate(refs):
 # SLIDE 22: THANK YOU (Matching dark-navy style)
 # ==============================================================================
 s22 = prs.slides.add_slide(blank_layout)
-slide_num = 22
+slide_num = 23
 bg = s22.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(7.5))
 bg.fill.solid()
 bg.fill.fore_color.rgb = DARK_NAVY

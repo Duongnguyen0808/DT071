@@ -634,9 +634,44 @@
         </table>
       </div>
 
-      <figure class="fig-card">
+      <figure class="fig-card" style="margin-bottom:1.2rem;">
         <img src="assets/fig8_paired_bootstrap.png" alt="Paired Bootstrap 95% CI" onclick="openLightbox(this.src)" />
         <figcaption>Hình 8: Kiểm định Paired Bootstrap 95% CI (B = 10.000, n = 700 unseen DT071 logs) — toàn bộ khoảng tin cậy tách biệt xa mốc 0.</figcaption>
+      </figure>
+
+      <h3 style="color:var(--navy);margin:1.5rem 0 0.7rem;">Đánh giá độ ổn định qua 3 Seeds {11, 22, 33} &amp; Hiệu năng vs Tốc độ trên GPU RTX 3050</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Phương pháp (train từ đầu 200 log, 3 seeds)</th>
+              <th class="num">#Params</th>
+              <th class="num">F1 (Mean ± Std)</th>
+              <th class="num">Secret Recall</th>
+              <th class="num">FRR (Che nhầm O)</th>
+              <th class="num">Tốc độ (ms/log)</th>
+              <th class="num">Peak VRAM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Regex Baseline (tất định)</td><td class="num">—</td><td class="num">86.13%</td><td class="num">100.00%</td><td class="num">9.47%</td><td class="num">0.08 ms</td><td class="num">0 MB</td>
+            </tr>
+            <tr>
+              <td>DistilRoBERTa (6-layer nhẹ)</td><td class="num">81.53M</td><td class="num">92.04 ± 1.39%</td><td class="num">81.93 ± 5.98%</td><td class="num">4.17 ± 0.83%</td><td class="num">18.48 ms</td><td class="num">1,580 MB</td>
+            </tr>
+            <tr>
+              <td>CodeBERT gốc (Vanilla SDLog)</td><td class="num">124.06M</td><td class="num">92.80 ± 0.66%</td><td class="num">87.57 ± 0.00%</td><td class="num">4.00 ± 0.97%</td><td class="num">44.33 ms</td><td class="num">2,391 MB</td>
+            </tr>
+            <tr class="hilite">
+              <td>Modified SDLog (from scratch, peak 94.96%)</td><td class="num">126.56M</td><td class="num">91.55 ± 3.02%</td><td class="num">87.57 ± 0.00%</td><td class="num">3.82 ± 1.80%</td><td class="num">26.92 ms</td><td class="num">2,444 MB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="fig-card">
+        <img src="assets/fig9_seed_stability_overhead.png" alt="3-Seed Stability & Overhead" onclick="openLightbox(this.src)" />
+        <figcaption>Hình 9: Ổn định qua 3 Seeds {11, 22, 33} và đánh đổi Hiệu năng (F1) vs Tốc độ (ms/log) trên RTX 3050. Train từ đầu trên 200 log chỉ đạt ~91.6–92.8% F1, khẳng định vai trò quyết định của Transfer Learning từ LogHub (98.26% F1, 99.79% Secret Recall).</figcaption>
       </figure>
     </section>
 
