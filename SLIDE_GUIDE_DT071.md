@@ -95,14 +95,14 @@
 | Tập dữ liệu | Mô hình | `#Params` | `Best Val Loss` | Test P (%) | Test R (%) | Test F1 (%) | Peak VRAM (MB) | ΔF1 vs Baseline máy |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | `Android` | Baseline SDLog (`fp32, bs=2`) | 124.06M | 0.00242 | **91.79** | 73.93 | 81.90 | 2,413 | — |
-| `Android` | **Modified SDLog** (`fp16, bs=8`) | 126.56M | *(eval-only)* | 74.46 | **94.16** | **83.16** | 3,415 | **`+1.26%`** |
+| `Android` | **Modified SDLog** (`fp16, bs=8`) | 126.56M | 0.00258 | 74.46 | **94.16** | **83.16** | 3,415 | **`+1.26%`** |
 | `Mac` | Baseline SDLog (`fp16, bs=8`) | 124.06M | 0.00257 | 51.24 | 61.28 | 55.81 | 4,305 | — |
 | `Mac` | **Modified SDLog** (`fp16, bs=8`) | 126.56M | **0.00237** | **63.72** | **64.01** | **63.86** | 4,385 | **`+8.05%`** *(vượt tác giả `+8.46%`)* |
 | `Spark` | Baseline SDLog (`fp16, bs=8`) | 124.06M | 0.00251 | 30.93 | 14.32 | 19.58 | 4,301 | — |
 | `Spark` | **Modified SDLog** (`fp16, bs=8`) | 126.56M | 0.00279 | **90.07** | **33.20** | **48.52** | 4,395 | **`+28.94%`** |
 | `OpenSSH` | Baseline SDLog (`fp16, bs=8`) | 124.06M | 0.00217 | **100.00** | 71.80 | 83.59 | 4,300 | — |
 | `OpenSSH` | **Modified SDLog** (`fp16, bs=8`) | 126.56M | 0.00222 | 98.97 | **75.14** | **85.42** | 4,393 | **`+1.83%`** |
-| **TB Macro 4 tập** | **Baseline SDLog (cùng máy)** | 124.06M | — | 68.48 | 55.33 | 60.22 | — | — |
+| **TB Macro 4 tập** | **Baseline SDLog (cùng máy)** | 124.06M | — | 68.49 | 55.33 | 60.22 | — | — |
 | **TB Macro 4 tập** | **Modified SDLog (cùng máy)** | 126.56M | — | **81.81** | **66.63** | **70.24** | — | **`+10.02%` F1 / `+11.30%` R** |
 
 *(Đối chiếu thêm trên `Android_2k`: Regex 8 mẫu 500 hoán vị chỉ đạt `F1 = 41.16% – 42.45%` với `426 FP`; Tác giả Bảng 5 trên `Android/Mac/Spark/OpenSSH` lần lượt là `84.9% / 55.4% / 63.2% / 91.8%`, TB Macro `73.83%`.)*
@@ -129,11 +129,18 @@
    - **Trade-off trên `Mac` RQ3 100-shot:** `Modified SDLog` (`82.15%`) thấp hơn `Baseline` (`88.13%`) vì `Mac` có 341 template rất đa dạng; trọng số `w_sensitive=2.5` giúp mạnh ở 0-shot (`+8.05%`) nhưng dễ gây FP khi fine-tune ít mẫu.
    - **Baseline `Spark` local (`19.58%`):** nhược điểm của `fp16, bs=8` kết hợp mất cân bằng lớp khiến `Baseline` bỏ sót gần hết `B-ID` (Recall `15.17%`), trong khi `Modified SDLog` cứu mạnh lên `48.52%` (`+28.94%` F1).
 
-### 5.4. Độ ổn định & Giới hạn (Threats to Validity)
+### 5.4. Kiểm định Thống kê (Paired Bootstrap 95% CI), Độ ổn định & Giới hạn
+- **Kiểm định ghép cặp Paired Bootstrap (`B = 10.000`, `seed = 42`, trên `700` log test DT071)** ([paired_bootstrap_dt071.json](sdlog_final_dt071/slide_assets/paired_bootstrap_dt071.json)):
+  - **Δ Precision**: **`+15.72` pp** — 95% CI `[+14.34, +16.98]` (`p = 0.0001 < 0.001`)
+  - **Δ Recall**: **`+8.19` pp** — 95% CI `[+7.27, +9.09]` (`p = 0.0001 < 0.001`)
+  - **Δ F1-Score**: **`+12.12` pp** — 95% CI `[+11.34, +12.87]` (`p = 0.0001 < 0.001`)
+  - **Δ False Redaction Rate**: **`-8.57` pp** — 95% CI `[-9.43, -7.67]` (`p = 0.0001 < 0.001`)
+  - Toàn bộ khoảng tin cậy 95% đều tách biệt xa mốc `0`, khẳng định mức cải thiện của `Fine-tuned DT071 Modified SDLog` so với `Regex Baseline` có ý nghĩa thống kê chặt chẽ.
+  - **Hình chèn Slide Kiểm định:** [fig8_paired_bootstrap.png](sdlog_final_dt071/slide_assets/fig8_paired_bootstrap.png)
 - **Độ ổn định đã kiểm chứng:** LOOCV trên **4 miền hệ thống khác nhau** (Mobile, OS, Distributed, Server) và **500 hoán vị** cho Regex baseline.
 - **Giới hạn trung thực & Hướng mở rộng:**
   1. Dữ liệu DT071 là dữ liệu tổng hợp có kiểm soát (9 template), chưa kiểm thử trên log production thực của doanh nghiệp.
-  2. Thí nghiệm DT071 và RQ3 hiện chạy trên 1 seed cố định (`seed=42`), chưa chạy lặp ≥3 seeds / kiểm định Paired Bootstrap 95% CI; riêng `Android` chưa chạy `Baseline` RQ3 và còn có thể mở rộng so sánh thêm backbone nhẹ (`DistilRoBERTa` / `DeBERTa-v3-small`) để tối ưu thêm độ trễ.
+  2. Các lượt train hiện chạy trên 1 seed cố định (`seed=42`); riêng `Android` chưa chạy `Baseline` RQ3 và có thể mở rộng thêm kiểm định bootstrap cho 4 tập LogHub hoặc so sánh thêm backbone nhẹ (`DistilRoBERTa` / `DeBERTa-v3-small`) để tối ưu độ trễ.
 
 ---
 

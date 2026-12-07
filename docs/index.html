@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DT071 — Bảo vệ bí mật và thông tin nhạy cảm trong log ứng dụng</title>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --navy-dark: #0f2240;
+      --crimson: #b91c1c;
+      --green: #15803d;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --hilite: #ecfdf5;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(27, 54, 93, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--crimson);
+      padding: 0.65rem 1.25rem;
+    }
+    .nav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: #93c5fd; }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #244b7a 100%);
+      color: #fff;
+      padding: 3rem 1.25rem 2.5rem;
+    }
+    .hero-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(185, 28, 28, 0.9);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+      line-height: 1.22;
+    }
+    .hero p {
+      margin: 0 0 1.4rem;
+      color: #cbd5e1;
+      max-width: 860px;
+      font-size: 1.02rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.25rem;
+    }
+    .kpi {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+    }
+    .kpi-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+    }
+    .kpi-lbl {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-top: 0.25rem;
+    }
+
+    main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    section {
+      margin-bottom: 2.8rem;
+      scroll-margin-top: 4.5rem;
+    }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.45rem;
+      color: var(--navy);
+      margin: 0 0 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .sec-num {
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      margin-bottom: 1.2rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.1rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .accent-red { border-top: 4px solid var(--crimson); }
+    .accent-navy { border-top: 4px solid var(--navy); }
+    .accent-green { border-top: 4px solid var(--green); }
+    .card h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1.08rem;
+      color: var(--navy);
+    }
+    .card ul {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+    .card li { margin-bottom: 0.45rem; font-size: 0.94rem; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      margin-bottom: 1.2rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+      text-align: left;
+      padding: 0.68rem 0.75rem;
+      white-space: nowrap;
+    }
+    td {
+      padding: 0.62rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    tr.hilite td {
+      background: var(--hilite);
+      font-weight: 600;
+      color: var(--navy-dark);
+    }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.48rem;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .badge-doi {
+      background: #e0f2fe;
+      color: #075985;
+      text-decoration: none;
+      font-family: ui-monospace, monospace;
+      font-size: 0.76rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+      display: inline-block;
+      margin-top: 0.2rem;
+    }
+    .badge-doi:hover { background: #bae6fd; }
+
+    figure.fig-card {
+      margin: 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    figure.fig-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      cursor: zoom-in;
+      transition: transform 0.18s;
+    }
+    figure.fig-card img:hover { transform: scale(1.01); }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .formula {
+      background: #f1f5f9;
+      border-left: 4px solid var(--navy);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.95rem;
+      margin: 0.7rem 0;
+    }
+
+    ol.refs {
+      padding-left: 1.35rem;
+      margin: 0;
+    }
+    ol.refs li {
+      margin-bottom: 0.65rem;
+      font-size: 0.92rem;
+    }
+
+    /* Lightbox */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      cursor: zoom-out;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 8px;
+      background: #fff;
+      padding: 0.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.8rem 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <div class="brand">DT071 • SDLog &amp; Secret Redaction</div>
+      <div class="nav-links">
+        <a href="#survey">1. Khảo sát &amp; DOI</a>
+        <a href="#gap">2. Khoảng trống &amp; Mục tiêu</a>
+        <a href="#method">3. Dữ liệu &amp; Kiến trúc</a>
+        <a href="#loghub">4. Kết quả LogHub</a>
+        <a href="#dt071">5. DT071 &amp; Bootstrap</a>
+        <a href="#errors">6. Phân tích lỗi</a>
+        <a href="#refs">7. Tài liệu tham khảo</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="hero-tag">HUTECH • BÁO CÁO ĐỒ ÁN DT071</span>
+      <h1>Bảo vệ bí mật và thông tin nhạy cảm trong log ứng dụng</h1>
+      <p>
+        Cải tiến kiến trúc <strong>SDLog</strong> (<code>CodeBERT + Residual BiLSTM + Class-Weighted Focal Loss</code>)
+        và xây dựng <strong>Structured JSON Redaction Pipeline</strong> phát hiện &amp; che bí mật ứng dụng
+        (API key, JWT, AWS key, DB password), kiểm chứng trên 4 miền LogHub và 700 unseen JSON logs kèm kiểm định
+        <strong>Paired Bootstrap 95% CI</strong>.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-val">98.26%</div>
+          <div class="kpi-lbl">F1-Score trên 700 unseen DT071 logs (+12.12 pp vs Regex)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">99.79%</div>
+          <div class="kpi-lbl">Secret Recall (B-SECRET) — chỉ 0.21% rò rỉ</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">0.90%</div>
+          <div class="kpi-lbl">False Redaction Rate (giảm mạnh từ 9.47% của Regex)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">+10.02%</div>
+          <div class="kpi-lbl">Tăng TB Macro F1 trên 4 miền LogHub (60.22% → 70.24%)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">p = 0.0001</div>
+          <div class="kpi-lbl">Paired Bootstrap 95% CI (B = 10.000) tách biệt khỏi 0</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. KHẢO SÁT -->
+    <section id="survey">
+      <h2 class="sec-title"><span class="sec-num">1</span> Giới thiệu &amp; Khảo sát công trình đã công bố (100% DOI kiểm chứng)</h2>
+      <div class="grid-2" style="margin-bottom:1.2rem;">
+        <div class="card accent-navy">
+          <h3>Đặt vấn đề</h3>
+          <ul>
+            <li>Log phần mềm là nguồn dữ liệu cốt lõi cho gỡ lỗi, giám sát và AIOps, nhưng thường chứa <strong>PII</strong> (username, IP, ID) và <strong>bí mật ứng dụng</strong> (<code>API key</code>, <code>JWT</code>, <code>AWS key</code>, <code>DB password</code>).</li>
+            <li>Quy định pháp lý (GDPR, CCPA, HIPAA) yêu cầu ẩn danh hóa log trước khi lưu trữ hoặc chia sẻ.</li>
+            <li><strong>Regex thủ công</strong> tốn công bảo trì, xung đột thứ tự chạy và dễ che nhầm từ khóa bẫy (<code>token_ttl</code>, <code>password_policy</code>).</li>
+          </ul>
+        </div>
+        <figure class="fig-card">
+          <img src="assets/fig1_survey_trend.png" alt="Xu hướng khảo sát" onclick="openLightbox(this.src)" />
+          <figcaption>Hình 1: Xu hướng các công trình bảo vệ thông tin nhạy cảm trong log (nhấn ảnh để phóng to).</figcaption>
+        </figure>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Công trình</th>
+              <th>Xuất bản &amp; DOI (Đã kiểm chứng)</th>
+              <th>Phương pháp</th>
+              <th>Dữ liệu</th>
+              <th>Kết quả chính</th>
+              <th>Hạn chế chính</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Xu et al. (2002)</strong><br>CryptoPAn</td>
+              <td>IEEE ICNP 2002<br><a class="badge-doi" href="https://doi.org/10.1109/ICNP.2002.1181415" target="_blank">10.1109/ICNP.2002.1181415</a></td>
+              <td>Mã hóa bảo toàn tiền tố theo bit</td>
+              <td>Network / IP logs</td>
+              <td>Ẩn danh IP giữ cấu trúc mạng</td>
+              <td>Chỉ xử lý IP; dễ bị fingerprinting</td>
+            </tr>
+            <tr>
+              <td><strong>Varanda et al. (2021)</strong></td>
+              <td>J. Inf. Secur. Appl. (JISA)<br><a class="badge-doi" href="https://doi.org/10.1016/j.jisa.2021.103021" target="_blank">10.1016/j.jisa.2021.103021</a></td>
+              <td>Regex + HMAC-SHA256</td>
+              <td>System / network logs</td>
+              <td>Bảo toàn liên kết khi ẩn danh</td>
+              <td>Phụ thuộc Regex thủ công, không hiểu ngữ cảnh</td>
+            </tr>
+            <tr>
+              <td><strong>Zhu et al. (2023)</strong><br>LogHub</td>
+              <td>IEEE ISSRE 2023<br><a class="badge-doi" href="https://doi.org/10.1109/ISSRE59848.2023.00071" target="_blank">10.1109/ISSRE59848.2023.00071</a></td>
+              <td>Chuẩn hóa benchmark log đa miền</td>
+              <td>16–19 hệ thống (&gt;77 GB)</td>
+              <td>Chuẩn đánh giá phân tích log</td>
+              <td>Chưa có sẵn nhãn nhạy cảm PII/bí mật</td>
+            </tr>
+            <tr>
+              <td><strong>Oqaily et al. (2024)</strong><br>iCAT+</td>
+              <td>IEEE TDSC 21(4)<br><a class="badge-doi" href="https://doi.org/10.1109/TDSC.2023.3317806" target="_blank">10.1109/TDSC.2023.3317806</a></td>
+              <td>NLP dịch chính sách + ẩn danh</td>
+              <td>Log có cấu trúc</td>
+              <td>Linh hoạt theo chính sách</td>
+              <td>Phụ thuộc schema cố định</td>
+            </tr>
+            <tr>
+              <td><strong>Aghili et al. (2025)</strong></td>
+              <td>ACM FSE 2025<br><a class="badge-doi" href="https://doi.org/10.1145/3715779" target="_blank">10.1145/3715779</a></td>
+              <td>Khảo sát 25 bộ log &amp; 45 kỹ sư</td>
+              <td>25 tập log &amp; GDPR/CCPA</td>
+              <td>Định nghĩa 9 thuộc tính nhạy cảm</td>
+              <td>Chưa xây dựng mô hình tự động</td>
+            </tr>
+            <tr class="hilite">
+              <td><strong>Aghili et al. (2026)</strong><br>SDLog (Bài nền)</td>
+              <td>ACM TOSEM 2026<br><a class="badge-doi" href="https://doi.org/10.1145/3833386" target="_blank">10.1145/3833386</a></td>
+              <td>CodeBERT + Linear + CE (2 tầng)</td>
+              <td>32.000 log (16 tập LogHub)</td>
+              <td>0-shot 92.9% F1; 100-shot 98.4% F1</td>
+              <td>Mất cân bằng lớp O (~87%) yếu Recall; chưa có B-SECRET &amp; pipeline JSON</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. KHOẢNG TRỐNG & MỤC TIÊU -->
+    <section id="gap">
+      <h2 class="sec-title"><span class="sec-num">2</span> Khoảng trống nghiên cứu → Mục tiêu → Thực nghiệm chứng minh</h2>
+      <div class="grid-3">
+        <div class="card accent-red">
+          <h3>1. Bài gốc SDLog còn thiếu gì?</h3>
+          <ul>
+            <li><strong>Mất cân bằng lớp (~87% O):</strong> 1 lớp Linear + CrossEntropy đồng đều khiến mô hình bảo thủ, Recall thấp ở miền khó (<code>Mac</code>, <code>Spark</code>).</li>
+            <li><strong>Thiếu bí mật ứng dụng:</strong> Không có lớp <code>B-SECRET</code> (API key, JWT, AWS key, DB password).</li>
+            <li><strong>Chưa có pipeline che JSON &amp; kiểm định:</strong> Chưa đo FRR trên từ khóa bẫy, chưa đo Overhead và chưa có Paired Bootstrap 95% CI.</li>
+          </ul>
+        </div>
+        <div class="card accent-navy">
+          <h3>2. Mục tiêu nhóm làm thêm</h3>
+          <ul>
+            <li><strong>Mục tiêu 1:</strong> Đề xuất <strong>Modified SDLog</strong> (<code>CodeBERT + Residual BiLSTM 256×2 fp32 + LayerNorm + Class-Weighted Focal Loss</code>, chỉ <code>+2.01%</code> tham số) để nâng Recall &amp; F1 đa miền.</li>
+            <li><strong>Mục tiêu 2:</strong> Transfer Learning <code>8 → 9</code> nhãn (<code>+ B-SECRET</code>) và xây dựng <strong>Structured JSON Redaction Pipeline</strong> bảo toàn trường debug.</li>
+          </ul>
+        </div>
+        <div class="card accent-green">
+          <h3>3. Thực nghiệm chứng minh</h3>
+          <ul>
+            <li><strong>LOOCV 4 miền LogHub:</strong> So sánh công bằng Baseline vs Modified trên <code>Android</code>, <code>Mac</code>, <code>Spark</code>, <code>OpenSSH</code> + RQ3 Few-shot.</li>
+            <li><strong>700 unseen DT071 JSON logs:</strong> Đo P/R/F1, Secret Recall (<code>99.79%</code>), FRR (<code>0.90%</code>), Overhead (<code>15.92 ms/log</code>).</li>
+            <li><strong>Paired Bootstrap (B = 10.000):</strong> Xác nhận ý nghĩa thống kê 95% CI (<code>p = 0.0001</code>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DỮ LIỆU & KIẾN TRÚC -->
+    <section id="method">
+      <h2 class="sec-title"><span class="sec-num">3</span> Dữ liệu, Chống rò rỉ &amp; Kiến trúc Modified SDLog</h2>
+      <div class="grid-2" style="margin-bottom:1.2rem;">
+        <figure class="fig-card">
+          <img src="assets/fig2_data_distribution.png" alt="Phân bố dữ liệu" onclick="openLightbox(this.src)" />
+          <figcaption>Hình 2: Phân bố dữ liệu LogHub &amp; DT071 JSON App Logs (0% rò rỉ: Train ∩ Test = 0, Val ∩ Test = 0).</figcaption>
+        </figure>
+        <figure class="fig-card">
+          <img src="assets/fig3_arch_modified_sdlog.png" alt="Kiến trúc Modified SDLog" onclick="openLightbox(this.src)" />
+          <figcaption>Hình 3: Kiến trúc đề xuất Modified SDLog (124.06M → 126.56M tham số, chỉ +2.01%).</figcaption>
+        </figure>
+      </div>
+
+      <div class="card accent-navy">
+        <h3>Hàm mất mát Class-Weighted Focal Loss &amp; Quy trình khóa Validation → Test</h3>
+        <div class="formula">L = − α_y · (1 − p_t)^γ · log(p_t)   |   γ = 1.5,   w_O = 1.0,   w_sensitive = 2.5,   w_B-SECRET = 3.0</div>
+        <ul>
+          <li><strong>Khóa mô hình trên Validation:</strong> Chọn và khóa <code>best_checkpoint</code> theo <code>eval_loss</code> thấp nhất trên Validation (<code>load_best_model_at_end=True</code>), sau đó đánh giá 1 lần duy nhất trên Test (dự đoán <code>argmax</code>, không tune hậu kỳ).</li>
+          <li><strong>Chống rò rỉ dữ liệu:</strong> LogHub chia theo miền hệ thống (LOOCV); DT071 tách rời hoàn toàn từ vựng thực thể + bổ sung 3 unseen templates (6, 7, 8) trong Test (<code>Train ∩ Test = 0</code>, <code>Val ∩ Test = 0</code>).</li>
+        </ul>
+      </div>
+
+      <figure class="fig-card">
+        <img src="assets/fig4_pipeline_redaction.png" alt="Pipeline che bí mật JSON" onclick="openLightbox(this.src)" />
+        <figcaption>Hình 4: Structured JSON Redaction Pipeline (Transfer Learning 8 → 9 nhãn + che giữ cấu trúc key=&lt;REDACTED_...&gt;).</figcaption>
+      </figure>
+    </section>
+
+    <!-- 4. KẾT QUẢ LOGHUB -->
+    <section id="loghub">
+      <h2 class="sec-title"><span class="sec-num">4</span> Kết quả thực nghiệm trên 4 miền LogHub (RQ2 &amp; RQ3)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tập dữ liệu</th>
+              <th>Mô hình</th>
+              <th class="num">#Params</th>
+              <th class="num">Best Val Loss</th>
+              <th class="num">Test P (%)</th>
+              <th class="num">Test R (%)</th>
+              <th class="num">Test F1 (%)</th>
+              <th class="num">VRAM (MB)</th>
+              <th class="num">ΔF1 vs Baseline</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Android</td><td>Baseline SDLog (fp32, bs=2)</td><td class="num">124.06M</td><td class="num">0.00242</td><td class="num">91.79</td><td class="num">73.93</td><td class="num">81.90</td><td class="num">2,413</td><td class="num">—</td>
+            </tr>
+            <tr class="hilite">
+              <td>Android</td><td>Modified SDLog (fp16, bs=8)</td><td class="num">126.56M</td><td class="num">0.00258</td><td class="num">74.46</td><td class="num">94.16</td><td class="num">83.16</td><td class="num">3,415</td><td class="num">+1.26%</td>
+            </tr>
+            <tr>
+              <td>Mac</td><td>Baseline SDLog (fp16, bs=8)</td><td class="num">124.06M</td><td class="num">0.00257</td><td class="num">51.24</td><td class="num">61.28</td><td class="num">55.81</td><td class="num">4,305</td><td class="num">—</td>
+            </tr>
+            <tr class="hilite">
+              <td>Mac</td><td>Modified SDLog (fp16, bs=8)</td><td class="num">126.56M</td><td class="num">0.00237</td><td class="num">63.72</td><td class="num">64.01</td><td class="num">63.86</td><td class="num">4,385</td><td class="num">+8.05% (vượt tác giả +8.46%)</td>
+            </tr>
+            <tr>
+              <td>Spark</td><td>Baseline SDLog (fp16, bs=8)</td><td class="num">124.06M</td><td class="num">0.00251</td><td class="num">30.93</td><td class="num">14.32</td><td class="num">19.58</td><td class="num">4,301</td><td class="num">—</td>
+            </tr>
+            <tr class="hilite">
+              <td>Spark</td><td>Modified SDLog (fp16, bs=8)</td><td class="num">126.56M</td><td class="num">0.00279</td><td class="num">90.07</td><td class="num">33.20</td><td class="num">48.52</td><td class="num">4,395</td><td class="num">+28.94%</td>
+            </tr>
+            <tr>
+              <td>OpenSSH</td><td>Baseline SDLog (fp16, bs=8)</td><td class="num">124.06M</td><td class="num">0.00217</td><td class="num">100.00</td><td class="num">71.80</td><td class="num">83.59</td><td class="num">4,300</td><td class="num">—</td>
+            </tr>
+            <tr class="hilite">
+              <td>OpenSSH</td><td>Modified SDLog (fp16, bs=8)</td><td class="num">126.56M</td><td class="num">0.00222</td><td class="num">98.97</td><td class="num">75.14</td><td class="num">85.42</td><td class="num">4,393</td><td class="num">+1.83%</td>
+            </tr>
+            <tr>
+              <td><strong>TB Macro 4 tập</strong></td><td>Baseline SDLog (cùng máy)</td><td class="num">124.06M</td><td class="num">—</td><td class="num">68.49</td><td class="num">55.33</td><td class="num">60.22</td><td class="num">—</td><td class="num">—</td>
+            </tr>
+            <tr class="hilite">
+              <td><strong>TB Macro 4 tập</strong></td><td>Modified SDLog (cùng máy)</td><td class="num">126.56M</td><td class="num">—</td><td class="num">81.81</td><td class="num">66.63</td><td class="num">70.24</td><td class="num">—</td><td class="num">+10.02% F1 / +11.30% R</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <figure class="fig-card">
+          <img src="assets/fig5_rq2_4domains.png" alt="RQ2 4 miền" onclick="openLightbox(this.src)" />
+          <figcaption>Hình 5: So sánh hiệu năng 0-shot LOOCV (RQ2) trên 4 miền LogHub.</figcaption>
+        </figure>
+        <figure class="fig-card">
+          <img src="assets/fig6_rq3_fewshot.png" alt="RQ3 Few-shot" onclick="openLightbox(this.src)" />
+          <figcaption>Hình 6: Hiệu năng thích nghi Few-shot (RQ3: 20 / 50 / 100-shot).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5. DT071 & PAIRED BOOTSTRAP -->
+    <section id="dt071">
+      <h2 class="sec-title"><span class="sec-num">5</span> Kết quả DT071 (700 unseen JSON logs) &amp; Kiểm định Paired Bootstrap 95% CI</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Phương pháp</th>
+              <th class="num">#Params</th>
+              <th class="num">Precision (%)</th>
+              <th class="num">Recall (%)</th>
+              <th class="num">F1 (%)</th>
+              <th class="num">Secret Recall</th>
+              <th class="num">Secret Leakage</th>
+              <th class="num">FRR (Che nhầm O)</th>
+              <th class="num">Overhead</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Regex Baseline</td><td class="num">—</td><td class="num">82.46</td><td class="num">90.15</td><td class="num">86.13</td><td class="num">100.00%</td><td class="num">0.00%</td><td class="num">9.4657% (473 FP)</td><td class="num">0.072 ms</td>
+            </tr>
+            <tr>
+              <td>Zero-shot Modified SDLog (8 nhãn)</td><td class="num">126.56M</td><td class="num">100.00</td><td class="num">45.07</td><td class="num">62.14</td><td class="num">0.00%</td><td class="num">100.00%</td><td class="num">0.0000% (0 FP)</td><td class="num">—</td>
+            </tr>
+            <tr class="hilite">
+              <td>Fine-tuned DT071 Modified SDLog (9 nhãn)</td><td class="num">126.56M</td><td class="num">98.18</td><td class="num">98.34</td><td class="num">98.26</td><td class="num">99.79%</td><td class="num">0.21%</td><td class="num">0.9005% (45 FP)</td><td class="num">15.921 ms (62.8/s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="fig-card" style="margin-bottom:1.2rem;">
+        <img src="assets/fig7_dt071_results.png" alt="Kết quả DT071" onclick="openLightbox(this.src)" />
+        <figcaption>Hình 7: So sánh toàn diện trên 700 unseen JSON app logs của DT071.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Chỉ số (Paired Bootstrap B = 10.000, Modified DT071 − Regex)</th>
+              <th class="num">Modified DT071</th>
+              <th class="num">Regex Baseline</th>
+              <th class="num">Chênh lệch (Δ)</th>
+              <th class="num">95% CI (pp)</th>
+              <th class="num">p-value</th>
+              <th>Kết luận</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Precision</td><td class="num">98.18%</td><td class="num">82.46%</td><td class="num">+15.72 pp</td><td class="num">[+14.34, +16.98]</td><td class="num">0.0001</td><td><span class="badge">Có ý nghĩa thống kê</span></td>
+            </tr>
+            <tr>
+              <td>Recall</td><td class="num">98.34%</td><td class="num">90.15%</td><td class="num">+8.19 pp</td><td class="num">[+7.27, +9.09]</td><td class="num">0.0001</td><td><span class="badge">Có ý nghĩa thống kê</span></td>
+            </tr>
+            <tr class="hilite">
+              <td>F1-Score</td><td class="num">98.26%</td><td class="num">86.13%</td><td class="num">+12.12 pp</td><td class="num">[+11.34, +12.87]</td><td class="num">0.0001</td><td><span class="badge">Có ý nghĩa thống kê</span></td>
+            </tr>
+            <tr class="hilite">
+              <td>False Redaction Rate (FRR)</td><td class="num">0.9005%</td><td class="num">9.4657%</td><td class="num">−8.57 pp</td><td class="num">[−9.43, −7.67]</td><td class="num">0.0001</td><td><span class="badge">Giảm che nhầm rõ rệt</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="fig-card">
+        <img src="assets/fig8_paired_bootstrap.png" alt="Paired Bootstrap 95% CI" onclick="openLightbox(this.src)" />
+        <figcaption>Hình 8: Kiểm định Paired Bootstrap 95% CI (B = 10.000, n = 700 unseen DT071 logs) — toàn bộ khoảng tin cậy tách biệt xa mốc 0.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 6. PHÂN TÍCH LỖI & GIỚI HẠN -->
+    <section id="errors">
+      <h2 class="sec-title"><span class="sec-num">6</span> Phân tích lỗi thực tế &amp; Giới hạn nghiên cứu</h2>
+      <div class="grid-2">
+        <div class="card accent-red">
+          <h3>Phân tích lỗi chi tiết trên DT071 (45 FP &amp; 41 FN)</h3>
+          <ul>
+            <li><strong>100% FP (45/45)</strong> rơi vào duy nhất từ khóa mới <code>x-api-key</code> đứng tách rời trước <code>AKIA...</code> (unseen template 7). <strong>0/45 lỗi</strong> trên các từ khóa bẫy (<code>token_ttl</code>, <code>password_policy</code>, <code>key_rotation_days</code>, <code>secret_scheme</code>).</li>
+            <li><strong>Chỉ 2/941 FN trên B-SECRET (0.21% rò rỉ):</strong> cả 2 đều là <code>client_secret=cs_...</code> (tiền tố <code>cs_</code> chưa xuất hiện trong tập train).</li>
+            <li><strong>39 FN còn lại:</strong> đều là <code>B-USER → O</code> sau từ khóa ngữ cảnh mới <code>principal &lt;user&gt;</code>.</li>
+          </ul>
+        </div>
+        <div class="card accent-navy">
+          <h3>Giới hạn trung thực &amp; Hướng mở rộng</h3>
+          <ul>
+            <li>Dữ liệu DT071 là dữ liệu tổng hợp có kiểm soát (9 template), cần kiểm thử thêm trên log production thực tế.</li>
+            <li>Các lượt huấn luyện chạy trên 1 seed cố định (<code>seed = 42</code>); riêng <code>Android</code> chưa chạy <code>Baseline</code> RQ3.</li>
+            <li>Hướng phát triển: thử nghiệm backbone nhẹ hơn (<code>DistilRoBERTa</code> / <code>DeBERTa-v3-small</code>) hoặc lượng tử hóa ONNX/INT8 để giảm độ trễ dưới 5 ms/log.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TÀI LIỆU THAM KHẢO -->
+    <section id="refs">
+      <h2 class="sec-title"><span class="sec-num">7</span> Tài liệu tham khảo (100% đã xuất bản — Đã kiểm chứng DOI qua Crossref)</h2>
+      <div class="card">
+        <ol class="refs">
+          <li>R. Aghili, Q. Qin, X. Wu, T.-H. Li, F. Khomh, and H. Li (2026). <em>SDLog: A Deep Learning Framework for Detecting Sensitive Information in Software Logs</em>. <strong>ACM TOSEM</strong>. <a class="badge-doi" href="https://doi.org/10.1145/3833386" target="_blank">10.1145/3833386</a></li>
+          <li>R. Aghili, H. Li, and F. Khomh (2025). <em>Protecting Privacy in Software Logs: What Should Be Anonymized?</em> <strong>Proc. ACM Softw. Eng. (FSE 2025)</strong>. <a class="badge-doi" href="https://doi.org/10.1145/3715779" target="_blank">10.1145/3715779</a></li>
+          <li>J. Zhu, S. He, P. He, J. Liu, and M. R. Lyu (2023). <em>Loghub: A Large Collection of System Log Datasets for AI-Driven Log Analytics</em>. <strong>IEEE ISSRE</strong>, pp. 355–366. <a class="badge-doi" href="https://doi.org/10.1109/ISSRE59848.2023.00071" target="_blank">10.1109/ISSRE59848.2023.00071</a></li>
+          <li>Z. Feng et al. (2020). <em>CodeBERT: A Pre-Trained Model for Programming and Natural Languages</em>. <strong>Findings of EMNLP 2020</strong>, pp. 1536–1547. <a class="badge-doi" href="https://doi.org/10.18653/v1/2020.findings-emnlp.139" target="_blank">10.18653/v1/2020.findings-emnlp.139</a></li>
+          <li>T.-Y. Lin, P. Goyal, R. Girshick, K. He, and P. Dollár (2017). <em>Focal Loss for Dense Object Detection</em>. <strong>IEEE ICCV</strong>, pp. 2999–3007. <a class="badge-doi" href="https://doi.org/10.1109/ICCV.2017.324" target="_blank">10.1109/ICCV.2017.324</a></li>
+          <li>G. Lample, M. Ballesteros, S. Subramanian, K. Kawakami, and C. Dyer (2016). <em>Neural Architectures for Named Entity Recognition</em>. <strong>NAACL-HLT 2016</strong>, pp. 260–270. <a class="badge-doi" href="https://doi.org/10.18653/v1/N16-1030" target="_blank">10.18653/v1/N16-1030</a></li>
+          <li>M. Oqaily et al. (2024). <em>iCAT+: An Interactive Customizable Anonymization Tool Using Automated Translation Through Deep Learning</em>. <strong>IEEE TDSC</strong>, 21(4), pp. 2799–2817. <a class="badge-doi" href="https://doi.org/10.1109/TDSC.2023.3317806" target="_blank">10.1109/TDSC.2023.3317806</a></li>
+          <li>A. Varanda, L. Santos, R. L. de C. Costa, A. Oliveira, and C. Rabadão (2021). <em>Log Pseudonymization: Privacy Maintenance in Practice</em>. <strong>J. Inf. Secur. Appl.</strong>, Vol. 63, 103021. <a class="badge-doi" href="https://doi.org/10.1016/j.jisa.2021.103021" target="_blank">10.1016/j.jisa.2021.103021</a></li>
+          <li>J. Xu, J. Fan, M. H. Ammar, and S. B. Moon (2002). <em>Prefix-Preserving IP Address Anonymization: Measurement-Based Security Evaluation and a New Cryptography-Based Scheme</em>. <strong>10th IEEE ICNP</strong>, pp. 280–289. <a class="badge-doi" href="https://doi.org/10.1109/ICNP.2002.1181415" target="_blank">10.1109/ICNP.2002.1181415</a></li>
+          <li>T. Wolf et al. (2020). <em>Transformers: State-of-the-Art Natural Language Processing</em>. <strong>EMNLP 2020: System Demonstrations</strong>, pp. 38–45. <a class="badge-doi" href="https://doi.org/10.18653/v1/2020.emnlp-demos.6" target="_blank">10.18653/v1/2020.emnlp-demos.6</a></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    DT071 — Bảo vệ bí mật và thông tin nhạy cảm trong log ứng dụng •
+    <a href="https://github.com/Duongnguyen0808/DT071" target="_blank" style="color:var(--navy);font-weight:600;">GitHub Repository</a>
+  </footer>
+
+  <div id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="Zoomed figure" />
+  </div>
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+    });
+  </script>
+</body>
+</html>

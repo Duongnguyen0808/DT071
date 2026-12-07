@@ -1,0 +1,48 @@
+{
+  "dataset": "DT071 Structured JSON App Logs (700 unseen test logs)",
+  "num_logs": 700,
+  "bootstrap_resamples": 10000,
+  "seed": 42,
+  "modified_dt071_observed": {
+    "precision_pct": 98.18,
+    "recall_pct": 98.34,
+    "f1_pct": 98.26,
+    "false_redaction_rate_pct": 0.9005
+  },
+  "regex_baseline_observed": {
+    "precision_pct": 82.46,
+    "recall_pct": 90.15,
+    "f1_pct": 86.13,
+    "false_redaction_rate_pct": 9.4657
+  },
+  "paired_bootstrap_deltas_modified_minus_regex": {
+    "precision_pp": {
+      "observed_delta_pp": 15.7169,
+      "ci95_low_pp": 14.3412,
+      "ci95_high_pp": 16.9837,
+      "p_value_one_sided": 0.0001,
+      "significant_95": true
+    },
+    "recall_pp": {
+      "observed_delta_pp": 8.1881,
+      "ci95_low_pp": 7.2742,
+      "ci95_high_pp": 9.0946,
+      "p_value_one_sided": 0.0001,
+      "significant_95": true
+    },
+    "f1_pp": {
+      "observed_delta_pp": 12.1236,
+      "ci95_low_pp": 11.3373,
+      "ci95_high_pp": 12.8715,
+      "p_value_one_sided": 0.0001,
+      "significant_95": true
+    },
+    "false_redaction_rate_pp": {
+      "observed_delta_pp": -8.5651,
+      "ci95_low_pp": -9.4332,
+      "ci95_high_pp": -7.6662,
+      "p_value_one_sided": 0.0001,
+      "significant_95": true
+    }
+  }
+}
