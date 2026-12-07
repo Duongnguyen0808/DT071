@@ -4,22 +4,27 @@ from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
+from PIL import Image
 
 BASE = r"c:\Users\duong\Hoc\ATTTVBM"
 ASSETS = os.path.join(BASE, "sdlog_final_dt071", "slide_assets")
 OUT_PPTX = os.path.join(BASE, "BaoCao_DT071_Final.pptx")
 
-NAVY = RGBColor(0x1B, 0x36, 0x5D)
+# Exact palette from BaoCao_CuoiKy_SQLi_Cascade3Tang.pptx
+DARK_NAVY = RGBColor(0x0F, 0x17, 0x2A)
+BLUE = RGBColor(0x1D, 0x4E, 0xD8)
+SKY = RGBColor(0x38, 0xBD, 0xF8)
+LIGHT_BLUE = RGBColor(0x93, 0xC5, 0xFD)
 CRIMSON = RGBColor(0xB9, 0x1C, 0x1C)
-SLATE = RGBColor(0x33, 0x41, 0x55)
+SLATE = RGBColor(0x1E, 0x29, 0x3B)
 MUTED = RGBColor(0x64, 0x74, 0x8B)
-LIGHT_BG = RGBColor(0xF8, 0xFA, 0xFC)
-BORDER = RGBColor(0xCB, 0xD5, 0xE1)
+BORDER = RGBColor(0xE2, 0xE8, 0xF0)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+ROW_ALT = RGBColor(0xF8, 0xFA, 0xFC)
+HILITE = RGBColor(0xDB, 0xEA, 0xFE)
 GREEN = RGBColor(0x15, 0x80, 0x3D)
-ROW_ALT = RGBColor(0xF1, 0xF5, 0xF9)
-HILITE = RGBColor(0xEC, 0xFD, 0xF5)
 
+TOTAL_SLIDES = 22
 prs = Presentation()
 prs.slide_width = Inches(13.333)
 prs.slide_height = Inches(7.5)
@@ -28,63 +33,58 @@ blank_layout = prs.slide_layouts[6]
 slide_num = 0
 
 
-def add_header(slide, title, section_tag=""):
+def add_chrome(slide, title, subtitle):
     global slide_num
     slide_num += 1
-    # Top accent bar
-    bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(0.1))
+
+    # Top blue accent bar (exact geometry from reference)
+    bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(0.10))
     bar.fill.solid()
-    bar.fill.fore_color.rgb = NAVY
+    bar.fill.fore_color.rgb = BLUE
     bar.line.fill.background()
 
-    # Section tag (left)
-    if section_tag:
-        tb_tag = slide.shapes.add_textbox(Inches(0.5), Inches(0.18), Inches(4.5), Inches(0.32))
-        tf = tb_tag.text_frame
-        tf.word_wrap = True
-        p = tf.paragraphs[0]
-        p.text = section_tag.upper()
-        p.font.name = "Segoe UI"
-        p.font.size = Pt(10)
-        p.font.bold = True
-        p.font.color.rgb = CRIMSON
+    # Kicker
+    tb_k = slide.shapes.add_textbox(Inches(0.35), Inches(0.16), Inches(4.5), Inches(0.35))
+    p = tb_k.text_frame.paragraphs[0]
+    p.text = "AT&BMHTTT • BÁO CÁO CUỐI KỲ"
+    p.font.name = "Segoe UI"
+    p.font.size = Pt(10)
+    p.font.bold = True
+    p.font.color.rgb = MUTED
 
-    # Main title
-    tb = slide.shapes.add_textbox(Inches(0.5), Inches(0.45), Inches(12.3), Inches(0.6))
-    tf = tb.text_frame
+    # Main Section Title (Crimson, matching reference)
+    tb_t = slide.shapes.add_textbox(Inches(0.45), Inches(0.46), Inches(12.40), Inches(0.58))
+    tf = tb_t.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
     p.text = title
     p.font.name = "Segoe UI"
     p.font.size = Pt(24)
     p.font.bold = True
-    p.font.color.rgb = NAVY
+    p.font.color.rgb = CRIMSON
 
-    # Divider line
-    line = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.5), Inches(1.08), Inches(12.333), Inches(0.025))
-    line.fill.solid()
-    line.fill.fore_color.rgb = BORDER
-    line.line.fill.background()
-
-    # Footer
-    tb_f = slide.shapes.add_textbox(Inches(0.5), Inches(7.08), Inches(10.0), Inches(0.3))
-    p = tb_f.text_frame.paragraphs[0]
-    p.text = "DT071 — Bảo vệ bí mật và thông tin nhạy cảm trong log ứng dụng  |  HUTECH"
+    # Subtitle (❑ ..., Navy)
+    tb_s = slide.shapes.add_textbox(Inches(0.45), Inches(1.02), Inches(12.40), Inches(0.38))
+    tf = tb_s.text_frame
+    tf.word_wrap = True
+    p = tf.paragraphs[0]
+    p.text = f"❑ {subtitle}"
     p.font.name = "Segoe UI"
-    p.font.size = Pt(9.5)
+    p.font.size = Pt(14)
+    p.font.bold = True
+    p.font.color.rgb = DARK_NAVY
+
+    # Page number (bottom-right)
+    tb_p = slide.shapes.add_textbox(Inches(11.40), Inches(7.08), Inches(1.60), Inches(0.30))
+    p = tb_p.text_frame.paragraphs[0]
+    p.alignment = PP_ALIGN.RIGHT
+    p.text = f"Trang {slide_num} / {TOTAL_SLIDES}"
+    p.font.name = "Segoe UI"
+    p.font.size = Pt(10)
     p.font.color.rgb = MUTED
 
-    tb_n = slide.shapes.add_textbox(Inches(11.8), Inches(7.08), Inches(1.0), Inches(0.3))
-    p = tb_n.text_frame.paragraphs[0]
-    p.alignment = PP_ALIGN.RIGHT
-    p.text = f"{slide_num} / 20"
-    p.font.name = "Segoe UI"
-    p.font.size = Pt(9.5)
-    p.font.bold = True
-    p.font.color.rgb = NAVY
 
-
-def add_bullets(slide, left, top, width, height, items, font_size=14, space_after=8):
+def add_bullets(slide, left, top, width, height, items, bullet="▪ ", font_size=14.5, space_after=10):
     tb = slide.shapes.add_textbox(Inches(left), Inches(top), Inches(width), Inches(height))
     tf = tb.text_frame
     tf.word_wrap = True
@@ -94,11 +94,11 @@ def add_bullets(slide, left, top, width, height, items, font_size=14, space_afte
         if isinstance(item, tuple):
             lead, body = item
             r1 = p.add_run()
-            r1.text = "• " + lead + " "
+            r1.text = bullet + lead + " "
             r1.font.name = "Segoe UI"
             r1.font.size = Pt(font_size)
             r1.font.bold = True
-            r1.font.color.rgb = NAVY
+            r1.font.color.rgb = DARK_NAVY
             r2 = p.add_run()
             r2.text = body
             r2.font.name = "Segoe UI"
@@ -106,34 +106,34 @@ def add_bullets(slide, left, top, width, height, items, font_size=14, space_afte
             r2.font.color.rgb = SLATE
         else:
             r = p.add_run()
-            r.text = "• " + item
+            r.text = bullet + item
             r.font.name = "Segoe UI"
             r.font.size = Pt(font_size)
             r.font.color.rgb = SLATE
     return tb
 
 
-def add_box(slide, left, top, width, height, title, bullets, accent=NAVY, font_size=13):
-    shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(left), Inches(top), Inches(width), Inches(height))
-    shape.fill.solid()
-    shape.fill.fore_color.rgb = LIGHT_BG
-    shape.line.color.rgb = BORDER
-    shape.line.width = Pt(1)
+def add_caption(slide, text, top=6.52):
+    tb = slide.shapes.add_textbox(Inches(0.65), Inches(top), Inches(12.0), Inches(0.55))
+    tf = tb.text_frame
+    tf.word_wrap = True
+    p = tf.paragraphs[0]
+    r = p.add_run()
+    r.text = f"➤ {text}"
+    r.font.name = "Segoe UI"
+    r.font.size = Pt(12.5)
+    r.font.bold = True
+    r.font.color.rgb = DARK_NAVY
 
-    bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(left), Inches(top), Inches(width), Inches(0.08))
-    bar.fill.solid()
-    bar.fill.fore_color.rgb = accent
-    bar.line.fill.background()
 
-    tb_t = slide.shapes.add_textbox(Inches(left + 0.18), Inches(top + 0.15), Inches(width - 0.36), Inches(0.4))
-    p = tb_t.text_frame.paragraphs[0]
-    p.text = title
-    p.font.name = "Segoe UI"
-    p.font.size = Pt(15)
-    p.font.bold = True
-    p.font.color.rgb = accent
-
-    add_bullets(slide, left + 0.18, top + 0.58, width - 0.36, height - 0.68, bullets, font_size=font_size, space_after=6)
+def add_picture_fit(slide, img_path, left, top, max_w, max_h):
+    with Image.open(img_path) as im:
+        iw, ih = im.size
+    ratio = min(max_w / iw, max_h / ih)
+    w, h = iw * ratio, ih * ratio
+    x = left + (max_w - w) / 2
+    y = top + (max_h - h) / 2
+    slide.shapes.add_picture(img_path, Inches(x), Inches(y), width=Inches(w), height=Inches(h))
 
 
 def add_table(slide, left, top, width, height, headers, rows, col_widths=None, font_size=10.5, highlight_rows=None):
@@ -144,11 +144,10 @@ def add_table(slide, left, top, width, height, headers, rows, col_widths=None, f
         for i, w in enumerate(col_widths):
             tbl.columns[i].width = Inches(w)
 
-    # Header
     for c, h in enumerate(headers):
         cell = tbl.cell(0, c)
         cell.fill.solid()
-        cell.fill.fore_color.rgb = NAVY
+        cell.fill.fore_color.rgb = DARK_NAVY
         cell.vertical_anchor = MSO_ANCHOR.MIDDLE
         p = cell.text_frame.paragraphs[0]
         p.text = h
@@ -158,7 +157,6 @@ def add_table(slide, left, top, width, height, headers, rows, col_widths=None, f
         p.font.color.rgb = WHITE
         p.alignment = PP_ALIGN.CENTER
 
-    # Rows
     for r_idx, row in enumerate(rows):
         for c_idx, val in enumerate(row):
             cell = tbl.cell(r_idx + 1, c_idx)
@@ -175,278 +173,242 @@ def add_table(slide, left, top, width, height, headers, rows, col_widths=None, f
             p.font.name = "Segoe UI"
             p.font.size = Pt(font_size)
             p.font.bold = (r_idx in highlight_rows) or (c_idx == 0)
-            p.font.color.rgb = NAVY if (r_idx in highlight_rows) else SLATE
+            p.font.color.rgb = DARK_NAVY if (r_idx in highlight_rows) else SLATE
             p.alignment = PP_ALIGN.LEFT if c_idx == 0 else PP_ALIGN.CENTER
     return tbl
 
 
-def add_picture_fit(slide, img_path, left, top, max_w, max_h):
-    from PIL import Image
-    with Image.open(img_path) as im:
-        iw, ih = im.size
-    ratio = min(max_w / iw, max_h / ih)
-    w, h = iw * ratio, ih * ratio
-    x = left + (max_w - w) / 2
-    y = top + (max_h - h) / 2
-    slide.shapes.add_picture(img_path, Inches(x), Inches(y), width=Inches(w), height=Inches(h))
-
-
 # ==============================================================================
-# SLIDE 1: TITLE SLIDE
+# SLIDE 1: TITLE SLIDE (Exact dark-navy + sky-blue bar style)
 # ==============================================================================
 s1 = prs.slides.add_slide(blank_layout)
 slide_num = 1
 bg = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(7.5))
 bg.fill.solid()
-bg.fill.fore_color.rgb = NAVY
+bg.fill.fore_color.rgb = DARK_NAVY
 bg.line.fill.background()
 
-accent_strip = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(0.35), Inches(7.5))
-accent_strip.fill.solid()
-accent_strip.fill.fore_color.rgb = CRIMSON
-accent_strip.line.fill.background()
+bar = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.80), Inches(1.35), Inches(1.60), Inches(0.08))
+bar.fill.solid()
+bar.fill.fore_color.rgb = SKY
+bar.line.fill.background()
 
-tb = s1.shapes.add_textbox(Inches(1.0), Inches(1.1), Inches(11.3), Inches(0.6))
+tb = s1.shapes.add_textbox(Inches(0.80), Inches(0.65), Inches(11.80), Inches(0.60))
 p = tb.text_frame.paragraphs[0]
-p.text = "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ TP.HCM (HUTECH)  •  BÁO CÁO ĐỒ ÁN MÔN HỌC"
+p.text = "HỌC PHẦN: AN TOÀN & BẢO MẬT HỆ THỐNG THÔNG TIN — BÁO CÁO ĐỒ ÁN CUỐI KỲ"
 p.font.name = "Segoe UI"
-p.font.size = Pt(14)
+p.font.size = Pt(13)
 p.font.bold = True
-p.font.color.rgb = RGBColor(0x93, 0xC5, 0xFD)
+p.font.color.rgb = LIGHT_BLUE
 
-tb = s1.shapes.add_textbox(Inches(1.0), Inches(2.0), Inches(11.3), Inches(1.8))
+tb = s1.shapes.add_textbox(Inches(0.80), Inches(1.75), Inches(11.80), Inches(2.60))
 tf = tb.text_frame
 tf.word_wrap = True
 p = tf.paragraphs[0]
-p.text = "DT071: Bảo vệ bí mật và thông tin nhạy cảm\ntrong log ứng dụng"
+p.text = "DT071: BẢO VỆ BÍ MẬT VÀ THÔNG TIN NHẠY CẢM\nTRONG LOG ỨNG DỤNG BẰNG MODIFIED SDLOG\nVÀ STRUCTURED JSON REDACTION PIPELINE"
 p.font.name = "Segoe UI"
-p.font.size = Pt(38)
+p.font.size = Pt(31)
 p.font.bold = True
 p.font.color.rgb = WHITE
 
-tb = s1.shapes.add_textbox(Inches(1.0), Inches(4.0), Inches(11.3), Inches(1.0))
+tb = s1.shapes.add_textbox(Inches(0.80), Inches(4.75), Inches(11.80), Inches(2.20))
 tf = tb.text_frame
 tf.word_wrap = True
-p = tf.paragraphs[0]
-p.text = "Cải tiến kiến trúc SDLog (CodeBERT + Residual BiLSTM + Class-Weighted Focal Loss)\nvà xây dựng Structured JSON Redaction Pipeline bảo vệ bí mật ứng dụng"
-p.font.name = "Segoe UI"
-p.font.size = Pt(18)
-p.font.color.rgb = RGBColor(0xE2, 0xE8, 0xF0)
-
-tb = s1.shapes.add_textbox(Inches(1.0), Inches(5.6), Inches(11.3), Inches(1.2))
-tf = tb.text_frame
-tf.word_wrap = True
-p = tf.paragraphs[0]
-p.text = "Bài báo nền: Aghili et al. (2026), SDLog — ACM TOSEM (DOI: 10.1145/3833386)"
-p.font.name = "Segoe UI"
-p.font.size = Pt(13)
-p.font.color.rgb = RGBColor(0xCB, 0xD5, 0xE1)
-p2 = tf.add_paragraph()
-p2.text = "Repository: https://github.com/Duongnguyen0808/DT071"
-p2.font.name = "Segoe UI"
-p2.font.size = Pt(13)
-p2.font.color.rgb = RGBColor(0x93, 0xC5, 0xFD)
+for idx, line in enumerate([
+    "• Bài báo nền: Aghili et al. (2026), SDLog — ACM TOSEM (DOI: 10.1145/3833386)",
+    "• Mô hình đề xuất: Modified SDLog (CodeBERT + Residual BiLSTM 256×2 fp32 + Class-Weighted Focal Loss, +2.01% params)",
+    "• Dữ liệu & Kiểm chứng: 4 miền LogHub (LOOCV & Few-shot) + 1.000 JSON App Logs (9 nhãn, + B-SECRET) + Paired Bootstrap 95% CI",
+    "• Mã nguồn & Dashboard trực quan: https://github.com/Duongnguyen0808/DT071",
+]):
+    p = tf.paragraphs[0] if idx == 0 else tf.add_paragraph()
+    p.text = line
+    p.font.name = "Segoe UI"
+    p.font.size = Pt(14)
+    p.font.color.rgb = BORDER
+    p.space_after = Pt(7)
 
 # ==============================================================================
-# SLIDE 2: 1. GIỚI THIỆU & ĐẶT VẤN ĐỀ
+# SLIDE 2: NỘI DUNG BÁO CÁO (Exact TOC slide)
 # ==============================================================================
 s2 = prs.slides.add_slide(blank_layout)
-add_header(s2, "1. Giới thiệu & Đặt vấn đề", "Phần 1 • Giới thiệu")
-add_bullets(s2, 0.5, 1.3, 5.8, 5.4, [
-    ("Vai trò của log phần mềm:", "Nguồn dữ liệu cốt lõi cho gỡ lỗi, giám sát vận hành và AIOps."),
-    ("Rủi ro rò rỉ dữ liệu nhạy cảm:", "Log thường chứa PII (username, IP, ID), đường dẫn hệ thống và đặc biệt là bí mật ứng dụng (API key, JWT/Bearer, AWS key, DB password)."),
-    ("Áp lực pháp lý:", "GDPR, CCPA, HIPAA yêu cầu ẩn danh hóa trước khi lưu trữ hoặc chia sẻ log."),
-    ("Hạn chế của Regex thủ công:", "Tốn công viết quy tắc, xung đột thứ tự chạy, không hiểu ngữ cảnh nên gây che nhầm cao trên từ khóa nhiễu (vd: token_ttl, password_policy)."),
-    ("Xu hướng học sâu:", "Chuyển từ mã hóa/Regex tĩnh sang mô hình ngôn ngữ tiền huấn luyện (CodeBERT) gắn nhãn chuỗi token theo ngữ cảnh."),
-], font_size=14, space_after=10)
-add_picture_fit(s2, os.path.join(ASSETS, "fig1_survey_trend.png"), 6.5, 1.25, 6.3, 5.5)
+add_chrome(s2, "NỘI DUNG BÁO CÁO", "Cấu trúc 7 phần theo chuẩn nghiên cứu thực nghiệm")
+add_bullets(s2, 0.70, 1.65, 11.90, 5.20, [
+    ("1. Giới thiệu & Khảo sát công trình:", "Bối cảnh rò rỉ bí mật trong log, tổng hợp 6 công trình đã công bố chính thức (100% DOI xác thực Crossref) và 3 bộ dữ liệu."),
+    ("2. Khoảng trống nghiên cứu & Mục tiêu:", "Nối trực tiếp 3 ý: Bài gốc SDLog còn thiếu gì → Mục tiêu nhóm làm thêm → Thực nghiệm chứng minh + Bản đồ tách bạch đóng góp."),
+    ("3. Dữ liệu & Phương pháp:", "Phân bố LogHub & DT071 JSON Logs, kiểm tra 0% trùng lặp/rò rỉ, kiến trúc Modified SDLog, Class-Weighted Focal Loss và quy trình khóa Validation → Test."),
+    ("4. Kết quả thực nghiệm:", "Bảng & biểu đồ 4 miền LogHub (RQ2/RQ3), kết quả DT071 (700 unseen logs), Kiểm định Paired Bootstrap 95% CI (B = 10.000) và Phân tích lỗi FP/FN."),
+    ("5. Thảo luận • 6. Giới hạn • 7. Kết luận:", "Độ ổn định, ý nghĩa thực tiễn, giới hạn trung thực và hướng mở rộng."),
+    ("Tài liệu tham khảo:", "10 công trình đã xuất bản chính thức (0 arXiv, 100% kiểm chứng DOI)."),
+], bullet="", font_size=15, space_after=14)
 
 # ==============================================================================
-# SLIDE 3: 1. KHẢO SÁT CÔNG TRÌNH ĐÃ CÔNG BỐ (100% DOI)
+# SLIDE 3: 1. GIỚI THIỆU — XU HƯỚNG (Full-size figure slide)
 # ==============================================================================
 s3 = prs.slides.add_slide(blank_layout)
-add_header(s3, "Khảo sát các công trình đã công bố (100% DOI kiểm chứng)", "Phần 1 • Khảo sát")
+add_chrome(s3, "1. Giới thiệu", "Xu hướng các nghiên cứu bảo vệ thông tin nhạy cảm trong log (2002 – 2026)")
+add_picture_fit(s3, os.path.join(ASSETS, "fig1_survey_trend.png"), 0.70, 1.48, 11.90, 4.95)
+add_caption(s3, "Hình 1: Dịch chuyển từ ẩn danh hóa IP/Regex tĩnh sang mô hình ngôn ngữ tiền huấn luyện (CodeBERT) hiểu ngữ cảnh log.")
+
+# ==============================================================================
+# SLIDE 4: 1. GIỚI THIỆU — BẢNG KHẢO SÁT CÔNG TRÌNH (100% DOI)
+# ==============================================================================
+s4 = prs.slides.add_slide(blank_layout)
+add_chrome(s4, "1. Giới thiệu", "Bảng 1. Tổng hợp các công trình đã công bố chính thức (100% DOI xác thực — Không dùng arXiv)")
 add_table(
-    s3, 0.4, 1.25, 12.53, 5.55,
+    s4, 0.45, 1.50, 12.43, 5.25,
     headers=["Công trình", "Xuất bản & DOI", "Phương pháp", "Dữ liệu", "Kết quả chính", "Hạn chế chính"],
     rows=[
         ["Xu et al. (2002)\nCryptoPAn", "IEEE ICNP 2002\n10.1109/ICNP.2002.1181415", "Mã hóa bảo toàn tiền tố theo bit", "Network / IP logs", "Ẩn danh IP giữ cấu trúc mạng", "Chỉ xử lý IP; dễ bị fingerprinting"],
         ["Varanda et al. (2021)", "JISA (Elsevier)\n10.1016/j.jisa.2021.103021", "Regex + HMAC-SHA256", "System / network logs", "Bảo toàn liên kết khi ẩn danh", "Phụ thuộc Regex, không hiểu ngữ cảnh"],
         ["Zhu et al. (2023)\nLogHub", "IEEE ISSRE 2023\n10.1109/ISSRE59848.2023.00071", "Chuẩn hóa benchmark log đa miền", "16–19 hệ thống (>77 GB)", "Chuẩn đánh giá phân tích log", "Chưa có sẵn nhãn nhạy cảm/bí mật"],
         ["Oqaily et al. (2024)\niCAT+", "IEEE TDSC 21(4)\n10.1109/TDSC.2023.3317806", "NLP dịch chính sách + ẩn danh", "Log có cấu trúc", "Linh hoạt theo yêu cầu", "Phụ thuộc schema cố định"],
-        ["Aghili et al. (2025)", "ACM FSE 2025\n10.1145/3715779", "Khảo sát 25 bộ log & 45 kỹ sư", "25 bộ log & GDPR/CCPA", "Định nghĩa 9 thuộc tính nhạy cảm", "Chưa có mô hình tự động phát hiện"],
+        ["Aghili et al. (2025)", "ACM FSE 2025\n10.1145/3715779", "Khảo sát 25 bộ log & 45 kỹ sư", "25 bộ log & GDPR/CCPA", "Định nghĩa 9 thuộc tính nhạy cảm", "Chưa xây dựng mô hình tự động"],
         ["Aghili et al. (2026)\nSDLog (Bài nền)", "ACM TOSEM 2026\n10.1145/3833386", "CodeBERT + Linear + CE (2 tầng)", "32.000 log (16 tập LogHub)", "0-shot 92.9% F1;\n100-shot 98.4% F1", "Mất cân bằng lớp O (~87%) yếu Recall;\nchưa có B-SECRET & pipeline JSON"],
     ],
-    col_widths=[1.75, 2.35, 2.0, 1.85, 1.98, 2.6],
+    col_widths=[1.75, 2.35, 1.98, 1.85, 1.95, 2.55],
     font_size=9.8,
     highlight_rows={5},
 )
 
 # ==============================================================================
-# SLIDE 4: 1. TỔNG HỢP CÁC BỘ DỮ LIỆU LIÊN QUAN
+# SLIDE 5: 1. GIỚI THIỆU — BẢNG BỘ DỮ LIỆU
 # ==============================================================================
-s4 = prs.slides.add_slide(blank_layout)
-add_header(s4, "Tổng hợp các bộ dữ liệu sử dụng trong nghiên cứu", "Phần 1 • Khảo sát dữ liệu")
+s5 = prs.slides.add_slide(blank_layout)
+add_chrome(s5, "1. Giới thiệu", "Bảng 2. Tổng hợp các bộ dữ liệu liên quan và vai trò trong đề tài DT071")
 add_table(
-    s4, 0.5, 1.35, 12.33, 3.8,
-    headers=["Bộ dữ liệu", "Nguồn gốc", "Quy mô", "Hệ nhãn", "Mục đích sử dụng trong DT071"],
+    s5, 0.45, 1.55, 12.43, 3.85,
+    headers=["Bộ dữ liệu", "Nguồn gốc", "Quy mô", "Hệ nhãn", "Vai trò trong DT071"],
     rows=[
         ["LogHub (Zhu et al., 2023)", "16 hệ thống thực (Mobile, OS, Distributed, Server...)", ">77 GB log thô", "Chưa gán nhãn PII", "Nguồn log hệ thống thực tế đa miền"],
-        ["SDLog-32K (Aghili et al., 2026)", "Trích 2.000 dòng/tập từ 16 tập LogHub", "32.000 dòng log", "8 nhãn Main + 3 nhãn Net (IOB)", "Huấn luyện & đánh giá LOOCV 4 miền (Android, Mac, Spark, OpenSSH)"],
-        ["DT071 Structured JSON App Logs (Nhóm xây dựng)", "Tổng hợp có kiểm soát theo log JSON thực tế (9 templates)", "1.000 log JSON\n(200/100/700)", "9 nhãn (+ B-SECRET: API key, JWT, AWS, DB pass...)", "Kiểm chứng phát hiện bí mật ứng dụng, chống che nhầm từ khóa bẫy & đo Overhead"],
+        ["SDLog-32K (Aghili et al., 2026)", "Trích 2.000 dòng/tập từ 16 tập LogHub", "32.000 dòng log", "8 nhãn Main + 3 nhãn Net (IOB)", "Đánh giá LOOCV & Few-shot trên 4 miền (Android, Mac, Spark, OpenSSH)"],
+        ["DT071 JSON App Logs (Nhóm xây dựng)", "Tổng hợp có kiểm soát theo log JSON thực tế (9 templates)", "1.000 log JSON\n(200 / 100 / 700)", "9 nhãn (+ B-SECRET: API key, JWT, AWS, DB pass...)", "Kiểm chứng phát hiện bí mật ứng dụng, chống che nhầm từ khóa bẫy & đo Overhead"],
     ],
-    col_widths=[2.4, 2.6, 1.7, 2.3, 3.33],
+    col_widths=[2.45, 2.65, 1.65, 2.35, 3.33],
     font_size=11,
     highlight_rows={2},
 )
-add_box(s4, 0.5, 5.35, 12.33, 1.45, "Điểm nhấn về tính bổ trợ của dữ liệu", [
-    ("LogHub / SDLog-32K:", "Kiểm chứng khả năng tổng quát hóa ngoài miền (0-shot LOOCV & Few-shot) trên 4 miền hệ thống khác nhau."),
-    ("DT071 JSON App Logs:", "Bổ sung khoảng trống bí mật ứng dụng (API key, JWT, AWS key, DB password) và từ khóa bẫy mà LogHub không có."),
-], accent=NAVY, font_size=12.5)
+add_caption(s5, "Kết hợp LogHub (đánh giá tổng quát hóa đa miền) và DT071 JSON Logs (đánh giá bảo vệ bí mật ứng dụng & chống che nhầm).", top=5.85)
 
 # ==============================================================================
-# SLIDE 5: 2. KHOẢNG TRỐNG NGHIÊN CỨU & MỤC TIÊU (NỐI 3 Ý)
-# ==============================================================================
-s5 = prs.slides.add_slide(blank_layout)
-add_header(s5, "2. Khoảng trống nghiên cứu → Mục tiêu → Thực nghiệm chứng minh", "Phần 2 • Khoảng trống & Mục tiêu")
-add_box(s5, 0.5, 1.3, 3.9, 5.45, "1. Bài gốc SDLog còn thiếu gì?", [
-    ("Mất cân bằng lớp nghiêm trọng:", "~87% token là lớp O; SDLog gốc dùng 1 lớp Linear + CrossEntropy đồng đều nên dự đoán bảo thủ, Recall thấp ở miền khó (Mac, Spark)."),
-    ("Thiếu bí mật ứng dụng:", "LogHub & SDLog không có lớp B-SECRET (API key, JWT, AWS key, DB password)."),
-    ("Chưa có pipeline che JSON:", "Chỉ dừng ở gán nhãn NER, chưa đo tỷ lệ che nhầm (FRR) trên từ khóa bẫy và độ trễ vận hành."),
-    ("Chưa có kiểm định thống kê:", "Chưa kiểm định ghép cặp (Paired Bootstrap 95% CI) khi so sánh với baseline."),
-], accent=CRIMSON, font_size=12.5)
-
-add_box(s5, 4.7, 1.3, 3.9, 5.45, "2. Mục tiêu nhóm làm thêm", [
-    ("Mục tiêu 1 (Cải tiến kiến trúc):", "Đề xuất Modified SDLog = CodeBERT + Residual BiLSTM (256×2 fp32) + LayerNorm + Class-Weighted Focal Loss nhằm nâng Recall & F1 trên miền log chưa từng thấy (chỉ +2.01% params)."),
-    ("Mục tiêu 2 (Ứng dụng DT071):", "Transfer Learning 8 → 9 nhãn (+ B-SECRET) và xây dựng Structured JSON Redaction Pipeline bảo toàn cấu trúc log & trường debug."),
-], accent=NAVY, font_size=12.5)
-
-add_box(s5, 8.9, 1.3, 3.93, 5.45, "3. Thực nghiệm chứng minh", [
-    ("LOOCV 4 miền LogHub:", "So sánh công bằng Baseline SDLog vs Modified SDLog (cùng máy, cùng quy trình khóa Val → Test) trên Android, Mac, Spark, OpenSSH + RQ3 Few-shot."),
-    ("700 unseen DT071 JSON logs:", "Đo P/R/F1, Secret Recall (99.79%), Secret Leakage (0.21%), False Redaction Rate (0.90%) và Overhead (15.92 ms/log)."),
-    ("Paired Bootstrap (B = 10.000):", "Kiểm định 95% CI ghép cặp chứng minh vượt trội có ý nghĩa thống kê (p = 0.0001)."),
-], accent=GREEN, font_size=12.5)
-
-# ==============================================================================
-# SLIDE 6: 2. BẢN ĐỒ TÁCH BẠCH ĐÓNG GÓP
+# SLIDE 6: KHOẢNG TRỐNG NGHIÊN CỨU — PHẦN 1
 # ==============================================================================
 s6 = prs.slides.add_slide(blank_layout)
-add_header(s6, "Bản đồ tách bạch: Tái lập bài gốc vs Nhóm tự phát triển", "Phần 2 • Phạm vi đóng góp")
+add_chrome(s6, "KHOẢNG TRỐNG TRONG NGHIÊN CỨU BẢO VỆ LOG", "1. Hạn chế về kiến trúc mô hình & mất cân bằng lớp trong SDLog gốc")
+add_bullets(s6, 0.75, 1.65, 11.80, 5.00, [
+    ("Mất cân bằng lớp nghiêm trọng (~87% lớp O):", "Trong LogHub, gần 87% token là thông tin thường (O). SDLog gốc dùng CrossEntropyLoss đồng đều nên mô hình có xu hướng dự đoán bảo thủ → bỏ sót thực thể nhạy cảm (Recall thấp) trên miền chưa từng thấy."),
+    ("Đầu phân loại Linear độc lập từng token:", "SDLog Main chỉ gắn 1 lớp Linear trực tiếp sau CodeBERT, thiếu lớp mô hình hóa phụ thuộc chuỗi hai chiều dọc theo ranh giới thực thể IOB."),
+    ("Hiệu năng giảm sâu ở các miền khó:", "Khi đánh giá 0-shot LOOCV trên Mac (341 templates) và Spark (định danh phức tạp), Baseline SDLog tụt mạnh Recall và F1."),
+], font_size=15, space_after=14)
+
+# ==============================================================================
+# SLIDE 7: KHOẢNG TRỐNG NGHIÊN CỨU — PHẦN 2
+# ==============================================================================
+s7 = prs.slides.add_slide(blank_layout)
+add_chrome(s7, "KHOẢNG TRỐNG TRONG NGHIÊN CỨU BẢO VỆ LOG", "2. Hạn chế về phạm vi bí mật ứng dụng, pipeline che log & kiểm định thống kê")
+add_bullets(s7, 0.75, 1.65, 11.80, 5.00, [
+    ("Thiếu lớp bí mật ứng dụng (B-SECRET):", "Bộ LogHub và SDLog gốc chỉ tập trung vào PII hệ thống (IP, User, Path, ID...), hoàn toàn không có bí mật ứng dụng hiện đại như API key (sk_live_), AWS key (AKIA), JWT (eyJ...), GitHub PAT (ghp_), DB password."),
+    ("Chưa có pipeline che log JSON & đo tỷ lệ che nhầm (FRR):", "Bài gốc dừng ở bước gán nhãn NER, chưa xử lý bảo toàn cấu trúc trường debug JSON và chưa đánh giá lỗi che nhầm trên từ khóa bẫy (token_ttl, password_policy, key_rotation_days)."),
+    ("Thiếu kiểm định thống kê ghép cặp (Paired Bootstrap):", "Cần kiểm định khoảng tin cậy 95% CI ghép cặp khi so sánh mô hình học sâu với Regex baseline để khẳng định mức chênh lệch không do ngẫu nhiên."),
+], font_size=15, space_after=14)
+
+# ==============================================================================
+# SLIDE 8: 2. MỤC TIÊU NGHIÊN CỨU & MẠCH CHỨNG MINH (NỐI 3 Ý)
+# ==============================================================================
+s8 = prs.slides.add_slide(blank_layout)
+add_chrome(s8, "2. Mục tiêu nghiên cứu & Mạch chứng minh thực nghiệm", "Nối kết trực tiếp: Bài gốc thiếu gì → Mục tiêu làm thêm → Thực nghiệm chứng minh")
+add_bullets(s8, 0.70, 1.60, 12.00, 5.20, [
+    ("Mục tiêu 1 — Cải tiến kiến trúc Modified SDLog:", "Bổ sung Residual BiLSTM (256×2, fp32) + LayerNorm + Class-Weighted Focal Loss (+2.01% tham số) để khắc phục mất cân bằng lớp ~87% O và nâng Recall/F1 đa miền.\n→ Chứng minh bằng: Thực nghiệm LOOCV 0-shot & RQ3 Few-shot công bằng trên 4 miền LogHub (Android, Mac, Spark, OpenSSH)."),
+    ("Mục tiêu 2 — Mở rộng bảo vệ bí mật ứng dụng & JSON Redaction Pipeline:", "Transfer Learning 8 → 9 nhãn (+ B-SECRET) trên bộ 1.000 log JSON có tách thực thể & 3 unseen templates, xây dựng pipeline che giữ cấu trúc JSON.\n→ Chứng minh bằng: Đánh giá trên 700 unseen test logs với 4 chỉ số cốt lõi (F1, Secret Recall, FRR, Overhead) và Kiểm định Paired Bootstrap 95% CI (B = 10.000)."),
+], bullet="✓ ", font_size=15, space_after=18)
+
+# ==============================================================================
+# SLIDE 9: 2. BẢN ĐỒ TÁCH BẠCH ĐÓNG GÓP
+# ==============================================================================
+s9 = prs.slides.add_slide(blank_layout)
+add_chrome(s9, "2. Mục tiêu nghiên cứu & Phạm vi đóng góp", "Bảng 3. Tách bạch rõ phần Tái lập từ SDLog vs phần Nhóm tự phát triển (DT071)")
 add_table(
-    s6, 0.5, 1.35, 12.33, 5.3,
+    s9, 0.45, 1.55, 12.43, 5.10,
     headers=["Hạng mục", "Tác giả SDLog (TOSEM 2026)", "Nhóm tái lập (có chọn lọc)", "Nhóm tự phát triển & mở rộng (DT071)"],
     rows=[
-        ["Dữ liệu", "16 tập LogHub (32.000 log,\n8 nhãn Main + 3 nhãn Net)", "4 miền đại diện LogHub\n(Android, Mac, Spark, OpenSSH — 8.000 test)", "Tự sinh 1.000 log JSON ứng dụng có nhãn thứ 9 B-SECRET + từ khóa nhiễu (3 unseen templates)"],
-        ["Mô hình", "CodeBERT + Linear + CE\n(2 tầng Main & Net)", "Chạy lại Baseline SDLog Main (124.06M)\n+ Regex 8 mẫu (500 hoán vị)", "Đề xuất Modified SDLog (Residual BiLSTM + Focal Loss, 126.56M, +2.01%) & Transfer 8 → 9 nhãn"],
-        ["Đầu ra &\nĐo lường", "Chỉ gán nhãn token\n(Precision / Recall / F1)", "Giữ nguyên hàm đo gốc\ncompute_metrics_entity(p_match=True)", "Structured JSON Redaction Pipeline + Secret Recall, FRR, Overhead + Paired Bootstrap 95% CI"],
-        ["Kết quả\ntiêu biểu", "RQ2 4 miền TB: 73.83% F1;\nOverall 16 tập: 92.9% (0-shot)", "Android RQ2: 81.90% F1 (Regex 41–42%);\nTB 4 miền cùng máy: 60.22% F1", "TB 4 miền RQ2: 70.24% (+10.02% F1, +11.30% R);\nMac 63.86% (vượt tác giả +8.46%); DT071: 98.26% F1"],
+        ["Dữ liệu", "16 tập LogHub (32.000 log,\n8 nhãn Main + 3 nhãn Net)", "4 miền đại diện LogHub\n(Android, Mac, Spark, OpenSSH)", "Tự sinh 1.000 log JSON ứng dụng có nhãn thứ 9 B-SECRET + từ khóa bẫy (3 unseen templates)"],
+        ["Mô hình", "CodeBERT + Linear + CE\n(2 tầng Main & Net)", "Baseline SDLog Main (124.06M)\n+ Regex 8 mẫu (500 hoán vị)", "Modified SDLog (Residual BiLSTM + Focal Loss, 126.56M, +2.01%) & Transfer 8 → 9 nhãn"],
+        ["Đầu ra &\nĐánh giá", "Gán nhãn token\n(Precision / Recall / F1)", "Giữ nguyên hàm đo gốc\ncompute_metrics_entity(p_match=True)", "Structured JSON Redaction Pipeline + Secret Recall, FRR, Overhead + Paired Bootstrap 95% CI"],
+        ["Kết quả\ntiêu biểu", "RQ2 4 miền TB: 73.83% F1;\nOverall 16 tập: 92.9% (0-shot)", "Android RQ2: 81.90% F1;\nTB 4 miền cùng máy: 60.22% F1", "TB 4 miền RQ2: 70.24% (+10.02% F1, +11.30% R);\nMac 63.86% (vượt tác giả +8.46%); DT071: 98.26% F1"],
     ],
-    col_widths=[1.4, 3.2, 3.2, 4.53],
-    font_size=11,
+    col_widths=[1.45, 3.15, 3.20, 4.63],
+    font_size=10.8,
     highlight_rows={3},
 )
 
 # ==============================================================================
-# SLIDE 7: 3. DỮ LIỆU & PHÂN BỐ NHÃN
+# SLIDE 10: 3. DỮ LIỆU & PHƯƠNG PHÁP — PHÂN BỐ DỮ LIỆU (Full-size figure)
 # ==============================================================================
-s7 = prs.slides.add_slide(blank_layout)
-add_header(s7, "3. Dữ liệu & Phân bố nhãn", "Phần 3 • Dữ liệu")
-add_bullets(s7, 0.5, 1.3, 5.2, 5.5, [
-    ("LogHub (bản gán nhãn SDLog):", "32.000 dòng từ 16 hệ thống. Nhóm đánh giá trên 4 miền đại diện: Android (257 GT, 166 templates), Mac (439 GT, 341 templates), Spark (1.557 GT, 36 templates), OpenSSH (4.968 GT, 27 templates)."),
-    ("Mất cân bằng lớp mạnh:", "~87% token là lớp O (không nhạy cảm)."),
-    ("DT071 Structured JSON App Logs:", "1.000 log JSON (200 Train / 100 Val / 700 Test) chứa 6 dạng bí mật (sk_live_, AKIA, eyJ, ghp_, db_password, cs_) và từ khóa bẫy (token_ttl, password_policy, key_rotation_days...)."),
-    ("Phân bố ổn định giữa 3 tập DT071:", "Token nhạy cảm chiếm 29.79% (Train), 29.51% (Val), 33.05% (Test)."),
-], font_size=13.5, space_after=10)
-add_picture_fit(s7, os.path.join(ASSETS, "fig2_data_distribution.png"), 5.9, 1.25, 6.9, 5.5)
+s10 = prs.slides.add_slide(blank_layout)
+add_chrome(s10, "3. Dữ liệu và Phương pháp", "Phân bố dữ liệu LogHub (4 miền đại diện) và DT071 Structured JSON App Logs")
+add_picture_fit(s10, os.path.join(ASSETS, "fig2_data_distribution.png"), 0.65, 1.48, 12.00, 4.95)
+add_caption(s10, "Hình 2: Mất cân bằng lớp mạnh trên LogHub (~87% lớp O) và phân bố đồng đều giữa Train/Val/Test (29.8% / 29.5% / 33.1% nhạy cảm) trên DT071.")
 
 # ==============================================================================
-# SLIDE 8: 3. TIỀN XỬ LÝ, LOẠI TRÙNG & CHỐNG RÒ RỈ DỮ LIỆU
+# SLIDE 11: 3. DỮ LIỆU & PHƯƠNG PHÁP — CHỐNG RÒ RỈ & KIỂM TRA TRÙNG LẶP
 # ==============================================================================
-s8 = prs.slides.add_slide(blank_layout)
-add_header(s8, "Tiền xử lý, Kiểm tra trùng lặp & Chống rò rỉ dữ liệu", "Phần 3 • Chống rò rỉ dữ liệu")
-add_box(s8, 0.5, 1.3, 6.0, 2.75, "LogHub — Chia theo miền (LOOCV)", [
-    ("Không trộn ngẫu nhiên theo dòng:", "Tránh lặp template giữa Train và Test."),
-    ("Tách 100% miền đích làm Test:", "2.000 dòng (6.25%) hoàn toàn chưa từng thấy."),
-    ("15 miền còn lại:", "Chia phân tầng theo từng tập 90% Train (27.000) / 10% Val (3.000), seed = 42."),
-], accent=NAVY, font_size=12.5)
-
-add_box(s8, 6.8, 1.3, 6.03, 2.75, "DT071 JSON Logs — Tách thực thể & Template ẩn", [
-    ("Tỷ lệ 20% / 10% / 70%:", "200 Train / 100 Val / 700 Test (tập Test lớn để kiểm chứng chặt)."),
-    ("Tách rời hoàn toàn từ vựng thực thể:", "users, hosts, urls, paths, services không giao nhau giữa Train/Val và Test."),
-    ("3 Unseen Templates (6, 7, 8):", "Chỉ xuất hiện trong tập Test để kiểm tra tổng quát hóa ngữ cảnh mới."),
-], accent=GREEN, font_size=12.5)
-
+s11 = prs.slides.add_slide(blank_layout)
+add_chrome(s11, "3. Dữ liệu và Phương pháp", "Tiền xử lý, Loại trùng (Deduplication) & Kiểm tra chống rò rỉ dữ liệu")
+add_bullets(s11, 0.55, 1.50, 12.20, 2.35, [
+    ("LogHub (LOOCV theo miền hệ thống):", "Giữ 100% miền đích (2.000 dòng) làm Test chưa từng thấy; 15 miền còn lại chia 90% Train (27.000) / 10% Val (3.000), seed = 42."),
+    ("DT071 JSON Logs (200 Train / 100 Val / 700 Test):", "Tách rời hoàn toàn từ vựng users, hosts, urls, paths, services giữa Train/Val và Test; bổ sung 3 unseen templates (6, 7, 8) chỉ xuất hiện ở Test."),
+], font_size=13.5, space_after=8)
 add_table(
-    s8, 0.5, 4.3, 12.33, 2.4,
-    headers=["Kiểm tra rò rỉ (data_audit_summary.json)", "Train (n=200)", "Val (n=100)", "Test (n=700)", "Kết luận"],
+    s11, 0.55, 3.85, 12.23, 2.65,
+    headers=["Hạng mục kiểm toán dữ liệu (data_audit_summary.json)", "Train (n=200)", "Val (n=100)", "Test (n=700)", "Kết luận"],
     rows=[
         ["Số mẫu trùng nội bộ (Internal duplicates)", "0 / 200 (0%)", "0 / 100 (0%)", "0 / 700 (0%)", "Sạch hoàn toàn"],
-        ["Giao giữa các tập với Test (Train ∩ Test, Val ∩ Test)", "0 mẫu", "0 mẫu", "—", "0% rò rỉ vào Test"],
+        ["Giao với tập Test (Train ∩ Test, Val ∩ Test)", "0 mẫu", "0 mẫu", "—", "0% rò rỉ vào Test"],
         ["Tỷ lệ token nhạy cảm / lớp O", "29.79% / 70.21%", "29.51% / 70.49%", "33.05% / 66.95%", "Phân bố đồng đều"],
     ],
-    col_widths=[4.2, 2.0, 2.0, 2.0, 2.13],
+    col_widths=[4.30, 1.95, 1.95, 1.95, 2.08],
     font_size=11.5,
     highlight_rows={1},
 )
 
 # ==============================================================================
-# SLIDE 9: 3. KIẾN TRÚC ĐỀ XUẤT: MODIFIED SDLOG
-# ==============================================================================
-s9 = prs.slides.add_slide(blank_layout)
-add_header(s9, "Kiến trúc đề xuất: Modified SDLog", "Phần 3 • Kiến trúc mô hình")
-add_bullets(s9, 0.5, 1.3, 4.9, 5.5, [
-    ("Vì sao cải tiến Tầng 1 (SDLog Main)?", "Tầng 2 (SDLog Net) đã bão hòa (IP 99.7%, Port 100%). Nút thắt nằm ở Tầng 1 khi phát hiện đa miền."),
-    ("Backbone CodeBERT (768-d):", "Trích xuất biểu diễn ngữ cảnh cho cả cú pháp code và văn bản log."),
-    ("Residual BiLSTM (256×2, fp32):", "Nắm bắt phụ thuộc chuỗi hai chiều dọc ranh giới IOB; chạy fp32 với pack_padded_sequence để ổn định khi train fp16."),
-    ("Residual + LayerNorm:", "Chiếu 512 → 768, cộng tắt với đầu ra CodeBERT rồi chuẩn hóa trước Classifier."),
-    ("Chi phí cực nhẹ:", "Chỉ tăng +2.01% tham số (124.06M → 126.56M)."),
-], font_size=13.5, space_after=9)
-add_picture_fit(s9, os.path.join(ASSETS, "fig3_arch_modified_sdlog.png"), 5.6, 1.25, 7.2, 5.5)
-
-# ==============================================================================
-# SLIDE 10: 3. HÀM MẤT MÁT & PIPELINE CHE BÍ MẬT JSON
-# ==============================================================================
-s10 = prs.slides.add_slide(blank_layout)
-add_header(s10, "Hàm mất mát Class-Weighted Focal Loss & JSON Redaction Pipeline", "Phần 3 • Phương pháp")
-add_box(s10, 0.5, 1.25, 12.33, 2.1, "Class-Weighted Focal Loss (xử lý mất cân bằng lớp ~87% O)", [
-    ("Công thức:", "L = − α_y · (1 − p_t)^γ · log(p_t)   với γ = 1.5,   w_O = 1.0,   w_sensitive = 2.5,   w_B-SECRET = 3.0."),
-    ("Cơ chế:", "Giảm trọng số các token O dễ đoán (p_t → 1), ép mô hình tập trung vào token nhạy cảm hiếm và ranh giới thực thể khó."),
-    ("Transfer Learning 8 → 9 nhãn:", "Kế thừa toàn bộ trọng số CodeBERT + Residual BiLSTM từ LogHub, mở rộng đầu phân loại thêm nhãn B-SECRET."),
-], accent=NAVY, font_size=12.5)
-add_picture_fit(s10, os.path.join(ASSETS, "fig4_pipeline_redaction.png"), 0.5, 3.5, 12.33, 3.45)
-
-# ==============================================================================
-# SLIDE 11: 3. QUY TRÌNH KHÓA MÔ HÌNH TRÊN VALIDATION & ĐÁNH GIÁ CÔNG BẰNG
-# ==============================================================================
-s11 = prs.slides.add_slide(blank_layout)
-add_header(s11, "Quy trình khóa mô hình trên Validation & Đánh giá công bằng", "Phần 3 • Quy trình đánh giá")
-add_box(s11, 0.5, 1.35, 3.85, 3.1, "Bước 1: Huấn luyện (Train)", [
-    ("Cùng hạt giống (seed = 42):", "Baseline SDLog và Modified SDLog chạy cùng tập Train/Val/Test và cùng phần cứng."),
-    ("Cấu hình minh bạch:", "Mixed precision fp16, batch size 8, AdamW, lưu checkpoint theo từng epoch."),
-], accent=NAVY, font_size=12.5)
-
-add_box(s11, 4.74, 1.35, 3.85, 3.1, "Bước 2: Khóa trên Validation", [
-    ("Chọn Best Checkpoint:", "Khóa hoàn toàn theo eval_loss thấp nhất trên Validation (load_best_model_at_end=True)."),
-    ("Không rò rỉ Test:", "Tuyệt đối không nhìn tập Test để chỉnh siêu tham số hay hậu xử lý."),
-], accent=CRIMSON, font_size=12.5)
-
-add_box(s11, 8.98, 1.35, 3.85, 3.1, "Bước 3: Đánh giá 1 lần trên Test", [
-    ("Dự đoán argmax chuẩn:", "Gán nhãn đa lớp (8–9 nhãn) trực tiếp từ xác suất đầu ra."),
-    ("Kiểm định ghép cặp:", "Chạy Paired Bootstrap (B = 10.000) để xác nhận ý nghĩa thống kê 95% CI."),
-], accent=GREEN, font_size=12.5)
-
-add_box(s11, 0.5, 4.7, 12.33, 2.1, "Bộ thước đo đánh giá toàn diện", [
-    ("Thước đo gốc của bài báo:", "Giữ nguyên hàm compute_metrics_entity(p_match=True) từ SDLog/utils/eval.py để tính Precision, Recall, F1."),
-    ("3 thước đo bảo mật & vận hành bổ sung (DT071):", "Secret Recall (tỷ lệ bắt bí mật), False Redaction Rate — FRR (tỷ lệ che nhầm token O), và Overhead (ms/log, Peak VRAM, #Params)."),
-], accent=NAVY, font_size=13)
-
-# ==============================================================================
-# SLIDE 12: 4. KẾT QUẢ RQ2 (0-SHOT LOOCV) TRÊN 4 MIỀN LOGHUB
+# SLIDE 12: 3. KIẾN TRÚC MODIFIED SDLOG (Full-size figure)
 # ==============================================================================
 s12 = prs.slides.add_slide(blank_layout)
-add_header(s12, "4. Kết quả RQ2 (0-shot LOOCV) trên 4 miền LogHub", "Phần 4 • Kết quả thực nghiệm")
+add_chrome(s12, "3. Dữ liệu và Phương pháp", "Kiến trúc đề xuất: Modified SDLog (CodeBERT + Residual BiLSTM + LayerNorm)")
+add_picture_fit(s12, os.path.join(ASSETS, "fig3_arch_modified_sdlog.png"), 0.65, 1.48, 12.00, 4.95)
+add_caption(s12, "Hình 3: Bổ sung Residual BiLSTM (256×2, fp32) + Linear(512→768) + Residual + LayerNorm trên Tầng 1 SDLog Main (chỉ +2.01% tham số: 124.06M → 126.56M).")
+
+# ==============================================================================
+# SLIDE 13: 3. HÀM MẤT MÁT & PIPELINE CHE BÍ MẬT JSON
+# ==============================================================================
+s13 = prs.slides.add_slide(blank_layout)
+add_chrome(s13, "3. Dữ liệu và Phương pháp", "Hàm mất mát Class-Weighted Focal Loss & Structured JSON Redaction Pipeline")
+add_bullets(s13, 0.55, 1.45, 12.20, 1.65, [
+    ("Class-Weighted Focal Loss:", "L = − α_y · (1 − p_t)^γ · log(p_t)   với γ = 1.5, w_O = 1.0, w_sensitive = 2.5, w_B-SECRET = 3.0 — giảm trọng số token O dễ đoán, tập trung vào thực thể nhạy cảm hiếm."),
+    ("Transfer Learning 8 → 9 nhãn:", "Kế thừa trọng số từ LogHub, mở rộng thêm nhãn B-SECRET và đồng bộ che cấu trúc JSON (key=<REDACTED_...>)."),
+], font_size=13, space_after=6)
+add_picture_fit(s13, os.path.join(ASSETS, "fig4_pipeline_redaction.png"), 0.55, 3.15, 12.23, 3.30)
+add_caption(s13, "Hình 4: Quy trình phát hiện và che bí mật bảo toàn cấu trúc JSON & trường debug (không che nhầm từ khóa bẫy).", top=6.52)
+
+# ==============================================================================
+# SLIDE 14: 3. QUY TRÌNH KHÓA MÔ HÌNH TRÊN VALIDATION & ĐÁNH GIÁ CÔNG BẰNG
+# ==============================================================================
+s14 = prs.slides.add_slide(blank_layout)
+add_chrome(s14, "3. Dữ liệu và Phương pháp", "Quy trình khóa mô hình trên Validation trước khi Test & Bộ tiêu chí đánh giá công bằng")
+add_bullets(s14, 0.70, 1.60, 11.90, 5.10, [
+    ("Bước 1 — Huấn luyện đồng nhất (Train):", "Baseline SDLog và Modified SDLog chạy cùng hạt giống (seed = 42), cùng tập chia Train/Val/Test và cùng cấu hình mixed precision fp16, batch size 8, AdamW."),
+    ("Bước 2 — Khóa mô hình trên Validation (Model Locking):", "Chọn và khóa cứng best_checkpoint dựa hoàn toàn vào eval_loss thấp nhất trên tập Validation (load_best_model_at_end=True). Tuyệt đối không nhìn tập Test để chỉnh siêu tham số."),
+    ("Bước 3 — Đánh giá 1 lần trên Test độc lập:", "Với bài toán NER đa lớp (8–9 nhãn), nhãn dự đoán lấy bằng argmax trực tiếp (không tune hậu kỳ trên Test)."),
+    ("Thước đo công bằng & Kiểm định thống kê:", "Giữ nguyên hàm compute_metrics_entity(p_match=True) từ SDLog/utils/eval.py; bổ sung Secret Recall, False Redaction Rate (FRR), Overhead (ms/log, VRAM, #Params) và Paired Bootstrap 95% CI (B = 10.000)."),
+], font_size=14.5, space_after=14)
+
+# ==============================================================================
+# SLIDE 15: 4. KẾT QUẢ THỰC NGHIỆM — BẢNG RQ2 4 MIỀN LOGHUB
+# ==============================================================================
+s15 = prs.slides.add_slide(blank_layout)
+add_chrome(s15, "4. Kết quả thực nghiệm", "Bảng 4. Kết quả 0-shot LOOCV (RQ2) trên 4 miền LogHub — Khóa Best Val Loss trước khi Test")
 add_table(
-    s12, 0.4, 1.25, 12.53, 4.75,
+    s15, 0.45, 1.50, 12.43, 4.75,
     headers=["Tập dữ liệu", "Mô hình", "#Params", "Best Val Loss", "Test P (%)", "Test R (%)", "Test F1 (%)", "VRAM (MB)", "ΔF1 vs Baseline"],
     rows=[
         ["Android", "Baseline SDLog (fp32, bs=2)", "124.06M", "0.00242", "91.79", "73.93", "81.90", "2,413", "—"],
@@ -460,58 +422,48 @@ add_table(
         ["TB Macro 4 tập", "Baseline SDLog (cùng máy)", "124.06M", "—", "68.49", "55.33", "60.22", "—", "—"],
         ["TB Macro 4 tập", "Modified SDLog (cùng máy)", "126.56M", "—", "81.81", "66.63", "70.24", "—", "+10.02% F1 / +11.30% R"],
     ],
-    col_widths=[1.35, 2.35, 0.95, 1.15, 0.95, 0.95, 1.0, 1.05, 2.78],
+    col_widths=[1.35, 2.35, 0.95, 1.15, 0.95, 0.95, 1.00, 1.05, 2.68],
     font_size=9.8,
     highlight_rows={1, 3, 5, 7, 9},
 )
-tb = s12.shapes.add_textbox(Inches(0.5), Inches(6.15), Inches(12.33), Inches(0.8))
-tf = tb.text_frame
-tf.word_wrap = True
-p = tf.paragraphs[0]
-p.text = "Ghi chú đối chiếu: Trên Android_2k, Regex 8 mẫu (500 hoán vị) chỉ đạt F1 = 41.16%–42.45% (426 FP). Modified SDLog thắng Baseline trên cả 4/4 miền hệ thống."
-p.font.name = "Segoe UI"
-p.font.size = Pt(11.5)
-p.font.italic = True
-p.font.color.rgb = SLATE
+add_caption(s15, "Modified SDLog thắng Baseline trên cả 4/4 miền (+10.02% Macro F1, +11.30% Recall). Trên Android_2k, Regex 8 mẫu (500 hoán vị) chỉ đạt 41.16%–42.45% F1.", top=6.42)
 
 # ==============================================================================
-# SLIDE 13: 4. BIỂU ĐỒ SO SÁNH 4 MIỀN LOGHUB & RQ3 FEW-SHOT
+# SLIDE 16: 4. BIỂU ĐỒ RQ2 (4 MIỀN) & RQ3 (FEW-SHOT)
 # ==============================================================================
-s13 = prs.slides.add_slide(blank_layout)
-add_header(s13, "Biểu đồ hiệu năng đa miền (RQ2) & Thích nghi ít mẫu (RQ3 Few-shot)", "Phần 4 • Kết quả LogHub")
-add_picture_fit(s13, os.path.join(ASSETS, "fig5_rq2_4domains.png"), 0.4, 1.25, 6.15, 4.7)
-add_picture_fit(s13, os.path.join(ASSETS, "fig6_rq3_fewshot.png"), 6.75, 1.25, 6.15, 4.7)
-add_bullets(s13, 0.5, 6.05, 12.33, 0.95, [
-    ("RQ2 (Trái):", "Modified SDLog cải thiện đồng loạt cả 4 miền (+10.02% F1 TB), đặc biệt nổi bật trên miền khó Mac (+8.05%) và Spark (+28.94%)."),
-    ("RQ3 Few-shot (Phải):", "Chỉ cần 20–100 mẫu gán nhãn mục tiêu, F1 tăng vọt >90% trên Spark và OpenSSH; ghi nhận trade-off nhỏ trên Mac 100-shot."),
-], font_size=12, space_after=4)
+s16 = prs.slides.add_slide(blank_layout)
+add_chrome(s16, "4. Kết quả thực nghiệm", "Biểu đồ so sánh 4 miền LogHub (RQ2) và Thích nghi ít mẫu (RQ3 Few-shot)")
+add_picture_fit(s16, os.path.join(ASSETS, "fig5_rq2_4domains.png"), 0.45, 1.48, 6.10, 4.90)
+add_picture_fit(s16, os.path.join(ASSETS, "fig6_rq3_fewshot.png"), 6.75, 1.48, 6.10, 4.90)
+add_caption(s16, "Hình 5 & Hình 6: Modified SDLog bứt phá mạnh ở 0-shot (Mac +8.05%, Spark +28.94%) và nhanh chóng đạt >90% F1 khi fine-tune 20–100 mẫu.")
 
 # ==============================================================================
-# SLIDE 14: 4. KẾT QUẢ DT071 TRÊN 700 LOG JSON ỨNG DỤNG
+# SLIDE 17: 4. KẾT QUẢ DT071 TRÊN 700 UNSEEN JSON APP LOGS
 # ==============================================================================
-s14 = prs.slides.add_slide(blank_layout)
-add_header(s14, "Kết quả DT071 trên 700 log JSON ứng dụng (Bí mật & Redaction)", "Phần 4 • Kết quả DT071")
+s17 = prs.slides.add_slide(blank_layout)
+add_chrome(s17, "4. Kết quả thực nghiệm", "Bảng 5. Hiệu năng phát hiện bí mật & che log trên 700 unseen JSON app logs (DT071)")
 add_table(
-    s14, 0.4, 1.2, 12.53, 2.05,
+    s17, 0.45, 1.48, 12.43, 1.95,
     headers=["Phương pháp", "#Params", "P (%)", "R (%)", "F1 (%)", "Secret Recall", "Secret Leakage", "FRR (Che nhầm O)", "Overhead"],
     rows=[
         ["Regex Baseline", "—", "82.46", "90.15", "86.13", "100.00%", "0.00%", "9.4657% (473 FP)", "0.072 ms"],
         ["Zero-shot Modified SDLog (8 nhãn)", "126.56M", "100.00", "45.07", "62.14", "0.00%", "100.00%", "0.0000% (0 FP)", "—"],
         ["Fine-tuned DT071 Modified SDLog (9 nhãn)", "126.56M", "98.18", "98.34", "98.26", "99.79%", "0.21%", "0.9005% (45 FP)", "15.921 ms (62.8/s)"],
     ],
-    col_widths=[3.1, 0.95, 0.85, 0.85, 0.85, 1.25, 1.25, 1.75, 1.68],
+    col_widths=[3.10, 0.95, 0.85, 0.85, 0.85, 1.25, 1.25, 1.70, 1.63],
     font_size=10,
     highlight_rows={2},
 )
-add_picture_fit(s14, os.path.join(ASSETS, "fig7_dt071_results.png"), 0.5, 3.35, 12.33, 3.6)
+add_picture_fit(s17, os.path.join(ASSETS, "fig7_dt071_results.png"), 0.55, 3.52, 12.23, 2.95)
+add_caption(s17, "Hình 7: Fine-tuned DT071 Modified SDLog đạt 98.26% F1, bắt 99.79% bí mật và giảm tỷ lệ che nhầm FRR hơn 10 lần so với Regex (9.47% → 0.90%).")
 
 # ==============================================================================
-# SLIDE 15: 4. KIỂM ĐỊNH THỐNG KÊ: PAIRED BOOTSTRAP 95% CI
+# SLIDE 18: 4. KIỂM ĐỊNH THỐNG KÊ: PAIRED BOOTSTRAP 95% CI
 # ==============================================================================
-s15 = prs.slides.add_slide(blank_layout)
-add_header(s15, "Kiểm định thống kê: Paired Bootstrap 95% CI (B = 10.000)", "Phần 4 • Kiểm định thống kê")
+s18 = prs.slides.add_slide(blank_layout)
+add_chrome(s18, "4. Kết quả thực nghiệm", "Thống kê suy luận: Kiểm định Paired Bootstrap 95% CI (B = 10.000, n = 700 unseen logs)")
 add_table(
-    s15, 0.4, 1.2, 12.53, 2.25,
+    s18, 0.45, 1.48, 12.43, 2.10,
     headers=["Chỉ số (Modified DT071 − Regex Baseline)", "Modified DT071", "Regex Baseline", "Chênh lệch (Δ)", "95% CI (pp)", "p-value", "Kết luận"],
     rows=[
         ["Precision", "98.18%", "82.46%", "+15.72 pp", "[+14.34, +16.98]", "0.0001", "Có ý nghĩa thống kê"],
@@ -519,65 +471,42 @@ add_table(
         ["F1-Score", "98.26%", "86.13%", "+12.12 pp", "[+11.34, +12.87]", "0.0001", "Có ý nghĩa thống kê"],
         ["False Redaction Rate (FRR)", "0.9005%", "9.4657%", "−8.57 pp", "[−9.43, −7.67]", "0.0001", "Giảm che nhầm rõ rệt"],
     ],
-    col_widths=[3.4, 1.45, 1.45, 1.35, 1.85, 1.0, 2.03],
+    col_widths=[3.45, 1.40, 1.40, 1.35, 1.85, 0.98, 2.00],
     font_size=10.5,
     highlight_rows={2, 3},
 )
-add_picture_fit(s15, os.path.join(ASSETS, "fig8_paired_bootstrap.png"), 0.5, 3.55, 12.33, 3.4)
+add_picture_fit(s18, os.path.join(ASSETS, "fig8_paired_bootstrap.png"), 0.55, 3.65, 12.23, 2.85)
+add_caption(s18, "Hình 8: Toàn bộ 4 khoảng tin cậy 95% CI tách biệt hoàn toàn khỏi mốc 0 (p = 0.0001), khẳng định độ vượt trội có ý nghĩa thống kê chặt chẽ.")
 
 # ==============================================================================
-# SLIDE 16: 4. PHÂN TÍCH LỖI THỰC TẾ (ERROR ANALYSIS)
-# ==============================================================================
-s16 = prs.slides.add_slide(blank_layout)
-add_header(s16, "Phân tích lỗi thực tế (Error Analysis)", "Phần 4 • Phân tích lỗi")
-add_box(s16, 0.5, 1.3, 6.0, 5.45, "Lỗi trên 700 log test DT071 (45 FP & 41 FN)", [
-    ("100% lỗi FP (45/45) rơi vào đúng 1 từ khóa mới:", "Từ khóa 'x-api-key' đứng tách rời trước AKIA... trong unseen template 7 (khi train api_key=sk_live_... dính liền 1 token)."),
-    ("0/45 lỗi trên từ khóa bẫy:", "Tuyệt đối không che nhầm token_ttl, password_policy, key_rotation_days, secret_scheme, cipher_suite."),
-    ("Chỉ 2/941 FN trên B-SECRET (0.21% rò rỉ):", "Đều là client_secret=cs_... trong unseen template 6 (tiền tố cs_ chưa có trong tập train)."),
-    ("39 FN còn lại:", "Đều là B-USER → O sau từ khóa ngữ cảnh mới 'principal <user>' (train chỉ có 'user' và 'by')."),
-], accent=CRIMSON, font_size=12.5)
-
-add_box(s16, 6.8, 1.3, 6.03, 5.45, "Phân tích hành vi trên LogHub", [
-    ("Vì sao Spark Baseline tụt mạnh (19.58%)?", "Với fp16 + bs=8 và mất cân bằng lớp, Baseline bỏ sót gần hết B-ID (Recall 15.17%); Modified SDLog cứu mạnh lên 48.52% (+28.94% F1)."),
-    ("Trade-off trên Mac RQ3 100-shot:", "Mac có 341 template rất đa dạng; trọng số w_sensitive=2.5 rất mạnh ở 0-shot (+8.05% F1) nhưng dễ tăng nhẹ FP khi fine-tune ít mẫu (82.15% vs 88.13%)."),
-    ("Gợi ý khắc phục thực tế:", "Bổ sung vài mẫu có tiền tố cs_ và từ khóa principal/x-api-key hoặc kết hợp quy tắc kiểm tra định dạng nhẹ cho các tiền tố bí mật mới."),
-], accent=NAVY, font_size=12.5)
-
-# ==============================================================================
-# SLIDE 17: 5. THẢO LUẬN & GIỚI HẠN NGHIÊN CỨU
-# ==============================================================================
-s17 = prs.slides.add_slide(blank_layout)
-add_header(s17, "5. Thảo luận & Giới hạn nghiên cứu", "Phần 5 • Thảo luận & Giới hạn")
-add_box(s17, 0.5, 1.3, 6.0, 5.45, "Thảo luận hiệu quả & Độ ổn định", [
-    ("Kiến trúc nhẹ nhưng hiệu quả rõ:", "Chỉ +2.01% tham số nhưng nâng TB 4 miền LogHub thêm +10.02% F1 và +11.30% Recall."),
-    ("Ý nghĩa thực tiễn của FRR thấp:", "Giảm tỷ lệ che nhầm từ 9.47% (Regex) xuống 0.90% giúp kỹ sư vẫn giữ nguyên thông tin debug mà vẫn chặn 99.79% bí mật."),
-    ("Khả năng triển khai:", "Độ trễ 15.92 ms/log (62.81 logs/s trên 1 GPU), phù hợp tích hợp làm sidecar/pipeline lọc log bất đồng bộ."),
-    ("Độ ổn định đã kiểm chứng:", "LOOCV 4 miền khác nhau, 500 hoán vị Regex, và Paired Bootstrap B = 10.000."),
-], accent=NAVY, font_size=12.5)
-
-add_box(s17, 6.8, 1.3, 6.03, 5.45, "Giới hạn trung thực & Hướng mở rộng", [
-    ("Dữ liệu DT071 tổng hợp có kiểm soát:", "9 template JSON tuy có tách thực thể và 3 unseen templates, nhưng cần kiểm thử thêm trên log production thực tế."),
-    ("Chạy 1 seed cố định (seed = 42):", "Chưa chạy lặp đa seed (3–5 seeds) để vẽ phân bố phương sai huấn luyện."),
-    ("Phạm vi thực nghiệm:", "Riêng Android chưa chạy Baseline RQ3; có thể mở rộng bootstrap cho 4 tập LogHub."),
-    ("Tối ưu độ trễ (Hướng phát triển):", "Thử nghiệm backbone nhẹ hơn (DistilRoBERTa / DeBERTa-v3-small) hoặc lượng tử hóa ONNX/INT8 cho hệ thống log lưu lượng cao."),
-], accent=CRIMSON, font_size=12.5)
-
-# ==============================================================================
-# SLIDE 18: 6. KẾT LUẬN
-# ==============================================================================
-s18 = prs.slides.add_slide(blank_layout)
-add_header(s18, "6. Kết luận", "Phần 6 • Kết luận")
-add_box(s18, 0.5, 1.35, 12.33, 5.3, "Tổng kết đóng góp của đề tài DT071", [
-    ("1. Cải tiến kiến trúc Modified SDLog:", "Kết hợp CodeBERT + Residual BiLSTM (256×2 fp32) + LayerNorm + Class-Weighted Focal Loss (+2.01% tham số), vượt Baseline SDLog trên cả 4/4 miền LogHub (+10.02% F1, +11.30% Recall; riêng Mac đạt 63.86%, vượt tác giả +8.46%)."),
-    ("2. Mở rộng bảo vệ bí mật ứng dụng & JSON Redaction Pipeline:", "Xây dựng bộ 1.000 log JSON có kiểm soát (0% rò rỉ vào Test), mở rộng 8 → 9 nhãn (+ B-SECRET), đạt 98.26% F1, 99.79% Secret Recall, giảm tỷ lệ che nhầm FRR từ 9.47% xuống 0.90% với độ trễ 15.92 ms/log."),
-    ("3. Quy trình đánh giá chặt chẽ & kiểm định thống kê:", "Khóa mô hình trên Validation trước khi Test, phân tích lỗi chi tiết đến từng mẫu FP/FN, và chứng minh độ vượt trội bằng Paired Bootstrap 95% CI (B = 10.000, ΔF1 = +12.12 pp, ΔFRR = −8.57 pp, p = 0.0001)."),
-], accent=GREEN, font_size=14.5)
-
-# ==============================================================================
-# SLIDE 19: 7. TÀI LIỆU THAM KHẢO (100% DOI KIỂM CHỨNG)
+# SLIDE 19: 4. PHÂN TÍCH LỖI THỰC TẾ (ERROR ANALYSIS)
 # ==============================================================================
 s19 = prs.slides.add_slide(blank_layout)
-add_header(s19, "7. Tài liệu tham khảo (100% đã xuất bản — Đã kiểm chứng DOI)", "Phần 7 • Tài liệu tham khảo")
+add_chrome(s19, "4. Kết quả thực nghiệm", "Phân tích lỗi thực tế (Error Analysis) trên DT071 và LogHub")
+add_bullets(s19, 0.70, 1.55, 11.95, 5.20, [
+    ("Trên 700 log test DT071 (45 FP & 41 FN — trích từ redacted_test_logs.jsonl):", ""),
+    ("100% lỗi FP (45/45) rơi vào đúng 1 từ khóa mới:", "Từ khóa 'x-api-key' đứng tách rời trước AKIA... trong unseen template 7 (khi train api_key=sk_live_... dính liền 1 token). 0/45 lỗi rơi vào từ khóa bẫy (token_ttl, password_policy, key_rotation_days, secret_scheme)."),
+    ("Chỉ 2/941 FN trên B-SECRET (0.21% rò rỉ):", "Cả 2 đều là client_secret=cs_... trong unseen template 6 (tiền tố cs_ chưa từng xuất hiện trong tập train)."),
+    ("39 FN còn lại:", "Đều là B-USER → O sau từ khóa ngữ cảnh mới 'principal <user>' (train chỉ có 'user' và 'by')."),
+    ("Hành vi trên LogHub:", "Spark Baseline tụt mạnh (19.58%) do fp16 + mất cân bằng lớp bỏ sót B-ID, Modified SDLog cứu lên 48.52% (+28.94%). Trên Mac RQ3 100-shot, w_sensitive=2.5 tạo trade-off nhỏ (82.15% vs 88.13%)."),
+], font_size=14, space_after=11)
+
+# ==============================================================================
+# SLIDE 20: 5. THẢO LUẬN • 6. GIỚI HẠN • 7. KẾT LUẬN
+# ==============================================================================
+s20 = prs.slides.add_slide(blank_layout)
+add_chrome(s20, "5. Thảo luận • 6. Giới hạn • 7. Kết luận", "Tổng hợp giá trị thực tiễn, giới hạn trung thực và đóng góp cốt lõi của DT071")
+add_bullets(s20, 0.70, 1.55, 11.95, 5.30, [
+    ("5. Thảo luận hiệu quả vận hành:", "Modified SDLog chỉ tăng +2.01% tham số nhưng nâng TB 4 miền LogHub thêm +10.02% F1 (+11.30% Recall), giảm FRR trên DT071 từ 9.47% xuống 0.90% với độ trễ 15.92 ms/log (62.81 logs/s)."),
+    ("6. Giới hạn trung thực:", "(i) Bộ DT071 là dữ liệu tổng hợp có kiểm soát (9 templates), cần kiểm thử thêm trên log production thực tế; (ii) Các lượt train chạy 1 seed cố định (seed = 42), Android chưa chạy Baseline RQ3; (iii) Có thể tối ưu độ trễ bằng DistilRoBERTa / lượng tử hóa ONNX INT8."),
+    ("7. Kết luận — 3 đóng góp chính:", "(1) Kiến trúc Modified SDLog vượt Baseline trên 4/4 miền LogHub (Mac vượt tác giả +8.46%); (2) Mở rộng 9 nhãn (+ B-SECRET) & JSON Redaction Pipeline đạt 98.26% F1, 99.79% Secret Recall; (3) Quy trình khóa Validation → Test, 0% rò rỉ dữ liệu và kiểm định Paired Bootstrap 95% CI (p = 0.0001)."),
+], font_size=14.5, space_after=15)
+
+# ==============================================================================
+# SLIDE 21: TÀI LIỆU THAM KHẢO (100% DOI KIỂM CHỨNG)
+# ==============================================================================
+s21 = prs.slides.add_slide(blank_layout)
+add_chrome(s21, "TÀI LIỆU THAM KHẢO", "100% bài báo đã xuất bản chính thức — Đã kiểm chứng DOI qua Crossref (Không dùng arXiv)")
 refs = [
     "[1] R. Aghili et al. (2026). SDLog: A Deep Learning Framework for Detecting Sensitive Information in Software Logs. ACM TOSEM. DOI: 10.1145/3833386",
     "[2] R. Aghili, H. Li, F. Khomh (2025). Protecting Privacy in Software Logs: What Should Be Anonymized? Proc. ACM Softw. Eng. (FSE). DOI: 10.1145/3715779",
@@ -590,45 +519,50 @@ refs = [
     "[9] J. Xu et al. (2002). Prefix-Preserving IP Address Anonymization. 10th IEEE ICNP, pp. 280–289. DOI: 10.1109/ICNP.2002.1181415",
     "[10] T. Wolf et al. (2020). Transformers: State-of-the-Art Natural Language Processing. EMNLP System Demonstrations, pp. 38–45. DOI: 10.18653/v1/2020.emnlp-demos.6",
 ]
-tb = s19.shapes.add_textbox(Inches(0.5), Inches(1.22), Inches(12.33), Inches(5.7))
+tb = s21.shapes.add_textbox(Inches(0.55), Inches(1.48), Inches(12.23), Inches(5.45))
 tf = tb.text_frame
 tf.word_wrap = True
 for i, ref in enumerate(refs):
     p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
     p.text = ref
     p.font.name = "Segoe UI"
-    p.font.size = Pt(11.5)
+    p.font.size = Pt(11.3)
     p.font.color.rgb = SLATE
-    p.space_after = Pt(6)
+    p.space_after = Pt(5.5)
 
 # ==============================================================================
-# SLIDE 20: THANK YOU
+# SLIDE 22: THANK YOU (Matching dark-navy style)
 # ==============================================================================
-s20 = prs.slides.add_slide(blank_layout)
-slide_num = 20
-bg = s20.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(7.5))
+s22 = prs.slides.add_slide(blank_layout)
+slide_num = 22
+bg = s22.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(7.5))
 bg.fill.solid()
-bg.fill.fore_color.rgb = NAVY
+bg.fill.fore_color.rgb = DARK_NAVY
 bg.line.fill.background()
 
-tb = s20.shapes.add_textbox(Inches(1.0), Inches(2.6), Inches(11.33), Inches(1.2))
+bar = s22.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(5.86), Inches(2.25), Inches(1.60), Inches(0.08))
+bar.fill.solid()
+bar.fill.fore_color.rgb = SKY
+bar.line.fill.background()
+
+tb = s22.shapes.add_textbox(Inches(1.0), Inches(2.60), Inches(11.33), Inches(1.1))
 p = tb.text_frame.paragraphs[0]
 p.alignment = PP_ALIGN.CENTER
-p.text = "Trân trọng cảm ơn!"
+p.text = "TRÂN TRỌNG CẢM ƠN!"
 p.font.name = "Segoe UI"
-p.font.size = Pt(46)
+p.font.size = Pt(42)
 p.font.bold = True
 p.font.color.rgb = WHITE
 
-tb2 = s20.shapes.add_textbox(Inches(1.0), Inches(4.0), Inches(11.33), Inches(1.2))
+tb2 = s22.shapes.add_textbox(Inches(1.0), Inches(3.95), Inches(11.33), Inches(1.2))
 tf2 = tb2.text_frame
 tf2.word_wrap = True
 p2 = tf2.paragraphs[0]
 p2.alignment = PP_ALIGN.CENTER
-p2.text = "DT071 — Bảo vệ bí mật và thông tin nhạy cảm trong log ứng dụng\nMã nguồn & Dashboard trực quan: https://github.com/Duongnguyen0808/DT071"
+p2.text = "DT071 — Bảo vệ bí mật và thông tin nhạy cảm trong log ứng dụng\nGitHub & Dashboard HTML: https://github.com/Duongnguyen0808/DT071"
 p2.font.name = "Segoe UI"
-p2.font.size = Pt(16)
-p2.font.color.rgb = RGBColor(0x93, 0xC5, 0xFD)
+p2.font.size = Pt(15)
+p2.font.color.rgb = LIGHT_BLUE
 
 prs.save(OUT_PPTX)
-print("Saved PPTX:", OUT_PPTX)
+print("Saved PPTX:", OUT_PPTX, "| Slides:", len(prs.slides))
