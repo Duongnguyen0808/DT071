@@ -21,13 +21,21 @@ from transformers import (
     set_seed,
 )
 
-REPO_ROOT = r"c:\Users\duong\Hoc\ATTTVBM\SDLog"
-OUT_ROOT = r"c:\Users\duong\Hoc\ATTTVBM\sdlog_rq2_android"
-sys.path.insert(0, REPO_ROOT)
+OUT_ROOT = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.dirname(OUT_ROOT)
+REPO_ROOT = os.path.abspath(os.environ.get("SDLOG_REPO_ROOT", os.path.join(PROJECT_ROOT, "SDLog")))
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
 
-from utils.dataloader import _load_ner_log_data, _encode_labels
-from utils.specialTokenHandler import tokenize_and_align_labels
-from utils.eval import compute_metrics_entity, _get_bin_lbs
+try:
+    from utils.dataloader import _load_ner_log_data, _encode_labels
+    from utils.specialTokenHandler import tokenize_and_align_labels
+    from utils.eval import compute_metrics_entity, _get_bin_lbs
+except ModuleNotFoundError as exc:
+    raise ModuleNotFoundError(
+        f"Cannot import SDLog utilities from '{REPO_ROOT}'. "
+        "Clone https://github.com/mooselab/SDLog into './SDLog' or set SDLOG_REPO_ROOT."
+    ) from exc
 
 
 SEED = 42

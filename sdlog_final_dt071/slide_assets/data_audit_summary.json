@@ -1,0 +1,186 @@
+{
+  "dedup": {
+    "counts": {
+      "train": 200,
+      "val": 100,
+      "test": 700
+    },
+    "unique_messages": {
+      "train": 200,
+      "val": 100,
+      "test": 700
+    },
+    "within_split_duplicates": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "overlap_train_val": 1,
+    "overlap_train_test": 0,
+    "overlap_val_test": 0
+  },
+  "label_dist": {
+    "train": {
+      "total_tokens": 1940,
+      "o_tokens": 1362,
+      "o_pct": 70.21,
+      "sensitive_tokens": 578,
+      "sensitive_pct": 29.79,
+      "per_label": {
+        "B-CONFIG": 42,
+        "B-ID": 105,
+        "B-NET": 95,
+        "B-PATH": 42,
+        "B-SECRET": 168,
+        "B-URL": 63,
+        "B-USER": 63,
+        "O": 1362
+      }
+    },
+    "val": {
+      "total_tokens": 959,
+      "o_tokens": 676,
+      "o_pct": 70.49,
+      "sensitive_tokens": 283,
+      "sensitive_pct": 29.51,
+      "per_label": {
+        "B-CONFIG": 21,
+        "B-ID": 53,
+        "B-NET": 47,
+        "B-PATH": 21,
+        "B-SECRET": 81,
+        "B-URL": 32,
+        "B-USER": 28,
+        "O": 676
+      }
+    },
+    "test": {
+      "total_tokens": 7464,
+      "o_tokens": 4997,
+      "o_pct": 66.95,
+      "sensitive_tokens": 2467,
+      "sensitive_pct": 33.05,
+      "per_label": {
+        "B-CONFIG": 126,
+        "B-ID": 475,
+        "B-NET": 232,
+        "B-PATH": 241,
+        "B-SECRET": 941,
+        "B-URL": 227,
+        "B-USER": 225,
+        "O": 4997
+      }
+    }
+  },
+  "error_analysis": {
+    "total_fp": 45,
+    "fp_top_patterns": [
+      [
+        "x-api-key -> B-SECRET",
+        45
+      ]
+    ],
+    "total_fn": 41,
+    "fn_breakdown": {
+      "B-USER -> O": 39,
+      "B-SECRET -> O": 2
+    },
+    "secret_fn_examples": [
+      {
+        "log_idx": 55,
+        "token": "client_secret=cs_6e0fda303e8f2c0fb234",
+        "gt": "B-SECRET",
+        "pred": "O",
+        "message": "OAuth exchange succeeded principal duong_prod client_secret=cs_6e0fda303e8f2c0fb234 refresh_token eyJWnOqA5tZxMN1Rs.E3VG8Q0ibsMYfreM.9BxLXOwxMSKb callback https://vault.prod.corp/v2/kv/data/4070 grant_type=authorization_code"
+      },
+      {
+        "log_idx": 300,
+        "token": "client_secret=cs_8c9deba5da6f3e7e712c",
+        "gt": "B-SECRET",
+        "pred": "O",
+        "message": "OAuth exchange succeeded principal khang_sec client_secret=cs_8c9deba5da6f3e7e712c refresh_token eyJbdzHCFyLHApOuL.2tlfBovUW4KB4uAD.sCoGfLAz4ecT callback https://webhooks.cloudapp.io/hooks/bb77cca9 grant_type=authorization_code"
+      }
+    ],
+    "sample_fp_examples": [
+      {
+        "log_idx": 62,
+        "token": "x-api-key",
+        "pred": "B-SECRET",
+        "message": "Audit snapshot written to /opt/services/oauth-broker/config.yaml actor uid=70837 x-api-key AKIAQGIZRJ0ZY1QVFIAM key_rotation_days=90 secret_scheme=aes256"
+      },
+      {
+        "log_idx": 72,
+        "token": "x-api-key",
+        "pred": "B-SECRET",
+        "message": "Audit snapshot written to /opt/services/oauth-broker/config.yaml actor uid=76418 x-api-key AKIAYCLH7XQ3DGASMTIU key_rotation_days=90 secret_scheme=aes256"
+      },
+      {
+        "log_idx": 75,
+        "token": "x-api-key",
+        "pred": "B-SECRET",
+        "message": "Audit snapshot written to /home/deploy/.ssh/id_ed25519 actor uid=74948 x-api-key AKIAJFLKSSVVUWYAVUNG key_rotation_days=90 secret_scheme=aes256"
+      },
+      {
+        "log_idx": 76,
+        "token": "x-api-key",
+        "pred": "B-SECRET",
+        "message": "Audit snapshot written to /home/deploy/.ssh/id_ed25519 actor uid=24293 x-api-key AKIAT1BPHY8X7KLRHC31 key_rotation_days=90 secret_scheme=aes256"
+      },
+      {
+        "log_idx": 86,
+        "token": "x-api-key",
+        "pred": "B-SECRET",
+        "message": "Audit snapshot written to /opt/services/oauth-broker/config.yaml actor uid=62463 x-api-key AKIAULZSRKDQAYN8EFYT key_rotation_days=90 secret_scheme=aes256"
+      }
+    ]
+  },
+  "params_summary": {
+    "encoder_codebert_base": 124055040,
+    "baseline_sdlog_8": 124061192,
+    "modified_sdlog_8": 126557960,
+    "modified_sdlog_9_dt071": 126558729,
+    "added_head_params": 2496768,
+    "added_head_pct": 2.01
+  },
+  "val_losses": {
+    "Android_baseline": {
+      "best_val_loss": 0.002420529955998063,
+      "peak_gpu_memory_mb": 2412.99
+    },
+    "Android_modified": {
+      "best_val_loss": null,
+      "peak_gpu_memory_mb": 3414.82,
+      "elapsed_sec": 70.62
+    },
+    "Mac_baseline": {
+      "best_val_loss": 0.002568710595369339,
+      "peak_gpu_memory_mb": 4305.31,
+      "elapsed_sec": 1253.75
+    },
+    "Mac_modified": {
+      "best_val_loss": 0.002368651097640395,
+      "peak_gpu_memory_mb": 4384.69,
+      "elapsed_sec": 946.61
+    },
+    "OpenSSH_baseline": {
+      "best_val_loss": 0.002166828140616417,
+      "peak_gpu_memory_mb": 4299.51,
+      "elapsed_sec": 1115.78
+    },
+    "OpenSSH_modified": {
+      "best_val_loss": 0.0022211663890630007,
+      "peak_gpu_memory_mb": 4393.49,
+      "elapsed_sec": 1260.4
+    },
+    "Spark_baseline": {
+      "best_val_loss": 0.002511276165023446,
+      "peak_gpu_memory_mb": 4300.67,
+      "elapsed_sec": 1119.66
+    },
+    "Spark_modified": {
+      "best_val_loss": 0.002794708590954542,
+      "peak_gpu_memory_mb": 4395.47,
+      "elapsed_sec": 1399.03
+    }
+  }
+}

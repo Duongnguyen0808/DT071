@@ -15,11 +15,19 @@ import numpy as np
 from datasets import Dataset
 from sklearn.metrics import classification_report
 
-SDLOG_REPO_ROOT = Path(r"c:\Users\duong\Hoc\ATTTVBM\SDLog")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+SDLOG_REPO_ROOT = Path(os.environ.get("SDLOG_REPO_ROOT", str(PROJECT_ROOT / "SDLog"))).resolve()
 ANNOTATED_MAIN_DIR = SDLOG_REPO_ROOT / "annotated_data" / "main"
-sys.path.insert(0, str(SDLOG_REPO_ROOT))
+if str(SDLOG_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(SDLOG_REPO_ROOT))
 
-from utils.eval import compute_metrics_entity, _get_bin_lbs  # noqa: E402
+try:
+    from utils.eval import compute_metrics_entity, _get_bin_lbs  # noqa: E402
+except ModuleNotFoundError as exc:
+    raise ModuleNotFoundError(
+        f"Cannot import SDLog utilities from '{SDLOG_REPO_ROOT}'. "
+        "Clone https://github.com/mooselab/SDLog into './SDLog' or set SDLOG_REPO_ROOT."
+    ) from exc
 
 LABEL_LIST = ["B-CONFIG", "B-ID", "B-MAC", "B-NET", "B-PATH", "B-URL", "B-USER", "O"]
 

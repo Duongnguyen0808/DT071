@@ -1,5 +1,5 @@
 table_group,experiment_or_model,dataset_scope,precision_pct,recall_pct,f1_pct,tp,fp,fn,support,delta_precision_pp_vs_author,delta_recall_pp_vs_author,delta_f1_pp_vs_author,notes
-Table_1_Author_Paper,SDLog_Main_RQ2_Paper_Table5,Android_2k (LOOCV unseen),80.50,89.90,84.90,,,,313,,,,Paper arXiv:2505.14976v1 Table 5 (author did not print TP/FP/FN separately)
+Table_1_Author_Paper,SDLog_Main_RQ2_Paper_Table5,Android_2k (LOOCV unseen),80.50,89.90,84.90,,,,313,,,,Paper ACM TOSEM 2026 (DOI 10.1145/3833386) Table 5 (author did not print TP/FP/FN separately)
 Table_1_Author_Paper,SDLog_Main_RQ2_Paper_Table5_Overall,All 16 datasets (LOOCV unified confusion matrix),94.60,91.20,92.90,,,,30873,,,,Paper Table 5 Overall row (reference only)
 Table_1_Author_Paper,Regex_Baseline_Paper_Table4_IP,All 16 datasets (500 random orders),92.1-93.0,85.1-85.1,88.5-88.9,,,,,,,,Paper Table 4 per-attribute benchmark scope
 Table_1_Author_Paper,Regex_Baseline_Paper_Table4_MAC,All 16 datasets (500 random orders),98.6-98.6,100.0-100.0,99.3-99.3,,,,,,,,Paper Table 4 per-attribute benchmark scope

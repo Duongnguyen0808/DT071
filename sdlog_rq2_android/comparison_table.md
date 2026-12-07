@@ -4,7 +4,7 @@ Tài liệu này trình bày đầy đủ 3 bảng đối chiếu theo kết qu�
 
 ---
 
-## Bảng 1: Số liệu tác giả công bố trong bài báo (`arXiv:2505.14976v1`)
+## Bảng 1: Số liệu tác giả công bố trong bài báo (Aghili et al., *ACM TOSEM* 2026, DOI: `10.1145/3833386`)
 
 ### 1A. SDLog Main — Bảng 5 (Leave-One-Out Cross-Validation)
 

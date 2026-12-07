@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-PYTHON_EXE = Path(r"c:\Users\duong\Hoc\ATTTVBM\.venv_sdlog\Scripts\python.exe")
+PYTHON_EXE = Path(sys.executable)
 RUNNER = BASE_DIR / "run_multidataset_benchmark.py"
 
 JOBS = [

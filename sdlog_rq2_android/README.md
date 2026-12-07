@@ -1,10 +1,10 @@
 # Tái lập SDLog RQ2 trên tập Android (DT071)
 
-Thư mục này chứa toàn bộ dữ liệu chia tách, script huấn luyện/đánh giá, checkpoint tốt nhất, log chạy thật, kết quả baseline regex và bảng đối chiếu với Bảng 5 của bài báo **SDLog: A Deep Learning Framework for Detecting Sensitive Information in Software Logs** (`arXiv:2505.14976v1`).
+Thư mục này chứa toàn bộ dữ liệu chia tách, script huấn luyện/đánh giá, checkpoint tốt nhất, log chạy thật, kết quả baseline regex và bảng đối chiếu với Bảng 5 của bài báo **SDLog: A Deep Learning Framework for Detecting Sensitive Information in Software Logs** (Aghili et al., *ACM TOSEM* 2026, DOI: `10.1145/3833386`).
 
 ## 1. Nguồn chính thức & Phiên bản đã xác minh
 
-- **Bài báo**: [SDLog_2505.14976v1.pdf](../SDLog_2505.14976v1.pdf) (`https://arxiv.org/pdf/2505.14976v1`)
+- **Bài báo**: Aghili et al. (2026), *ACM Transactions on Software Engineering and Methodology (TOSEM)*, DOI: `https://doi.org/10.1145/3833386` (bản lưu cục bộ: [SDLog_2505.14976v1.pdf](../SDLog_2505.14976v1.pdf))
 - **Repo tác giả**: `https://github.com/mooselab/SDLog` (clone tại [../SDLog](../SDLog))
 - **Commit SHA**: `11ded5ab3794bf9970cae4e71f0f1fedce7c1d2e`
 - **Model nền**: `microsoft/codebert-base` (8 nhãn IOB: `B-CONFIG`, `B-ID`, `B-MAC`, `B-NET`, `B-PATH`, `B-URL`, `B-USER`, `O`)

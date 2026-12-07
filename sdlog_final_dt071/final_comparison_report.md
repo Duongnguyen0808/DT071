@@ -8,7 +8,7 @@ Tài liệu tổng hợp kết quả chạy thật toàn bộ 4 yêu cầu của
 
 ---
 
-## Bảng 1: Kết quả tác giả công bố trong bài báo (`arXiv:2505.14976v1`)
+## Bảng 1: Kết quả tác giả công bố trong bài báo (Aghili et al., *ACM TOSEM* 2026, DOI: `10.1145/3833386`)
 
 | Tập dữ liệu | Miền hệ thống | RQ2 — 0-shot LOOCV (`Bảng 5`: P / R / F1 / Sup) | RQ3 — 20-shot (`Bảng 8`: P / R / F1) | RQ3 — 50-shot (`Bảng 8`: P / R / F1) | RQ3 — 100-shot (`Bảng 8`: P / R / F1) |
 |---|---|---:|---:|---:|---:|

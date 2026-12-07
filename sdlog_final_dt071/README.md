@@ -25,7 +25,8 @@ Thư mục này chứa toàn bộ mã nguồn mở rộng, bộ sinh dữ liệu
 
 ```powershell
 # Sử dụng môi trường .venv_sdlog đã cài sẵn torch 2.7 cu126, transformers 4.51.3, seqeval 1.2.2
-$PY = "c:\Users\duong\Hoc\ATTTVBM\.venv_sdlog\Scripts\python.exe"
+# (Nếu thư mục SDLog nằm ở vị trí khác './SDLog', đặt thêm: $env:SDLOG_REPO_ROOT="đường_dẫn_tới_SDLog")
+$PY = ".\.venv_sdlog\Scripts\python.exe"
 
 # 1. Chạy Modified SDLog + RQ3 trên tập Android
 & $PY -u .\sdlog_final_dt071\run_multidataset_benchmark.py --target Android --model-type modified --run-rq3

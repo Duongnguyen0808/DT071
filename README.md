@@ -1,6 +1,6 @@
 # DT071
 
-Đề tài **DT071: Bảo vệ bí mật và thông tin nhạy cảm trong log ứng dụng** — Tái lập thí nghiệm **SDLog** (`arXiv:2505.14976v1`) và phát triển mở rộng cho bài toán bảo vệ bí mật ứng dụng cuối kỳ.
+Đề tài **DT071: Bảo vệ bí mật và thông tin nhạy cảm trong log ứng dụng** — Tái lập thí nghiệm **SDLog** (Aghili et al., *ACM TOSEM* 2026, DOI: `10.1145/3833386`) và phát triển mở rộng cho bài toán bảo vệ bí mật ứng dụng cuối kỳ.
 
 ## Cấu trúc chính
 
