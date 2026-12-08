@@ -1,0 +1,59 @@
+<mxfile host="app.diagrams.net" agent="DT071" version="24.7.17">
+  <diagram id="dt071-json-pipeline-bw" name="Structured JSON Redaction Pipeline (BW)">
+    <mxGraphModel dx="1220" dy="560" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="480" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="Luồng xử lý đầu cuối: Structured JSON Redaction Pipeline (DT071)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=20;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="255" y="18" width="690" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- Step 1 -->
+        <mxCell id="s1" value="1. Raw JSON Log&lt;br&gt;(.jsonl)&lt;br&gt;service, actor,&lt;br&gt;trace_id, message" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Segoe UI;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="88" width="210" height="128" as="geometry" />
+        </mxCell>
+
+        <!-- Step 2 -->
+        <mxCell id="s2" value="2. Pre-tokenize&lt;br&gt;&amp;amp; Subword Align&lt;br&gt;(is_split_into_words,&lt;br&gt;first subword)" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Segoe UI;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="285" y="88" width="210" height="128" as="geometry" />
+        </mxCell>
+
+        <!-- Step 3 -->
+        <mxCell id="s3" value="3. Modified SDLog&lt;br&gt;(9 nhãn + B-SECRET)&lt;br&gt;GPU inference:&lt;br&gt;15.92 ms/log" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Segoe UI;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="530" y="88" width="230" height="128" as="geometry" />
+        </mxCell>
+
+        <!-- Step 4 -->
+        <mxCell id="s4" value="4. Smart Masking&lt;br&gt;Giữ cấu trúc key=&lt;br&gt;Che actor/trace_id&lt;br&gt;Giữ trường debug" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Segoe UI;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="795" y="88" width="180" height="128" as="geometry" />
+        </mxCell>
+
+        <!-- Step 5 -->
+        <mxCell id="s5" value="5. Redacted&lt;br&gt;JSON Log&lt;br&gt;+ Audit&lt;br&gt;Entities" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Segoe UI;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="88" width="150" height="128" as="geometry" />
+        </mxCell>
+
+        <!-- Straight Orthogonal Arrows -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.8;strokeColor=#000000;endArrow=classic;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.8;strokeColor=#000000;endArrow=classic;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.8;strokeColor=#000000;endArrow=classic;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.8;strokeColor=#000000;endArrow=classic;" edge="1" parent="1" source="s4" target="s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Bottom Example Box (Black & White) -->
+        <mxCell id="ex" value="&lt;b&gt;VÍ DỤ THỰC TẾ TRONG redacted_test_logs.jsonl:&lt;/b&gt;&lt;br&gt;• Trước che:  Authenticate failed for user duong_prod from 172.20.88.14:9090 with api_key=sk_live_9xK2... status=401 token_ttl=300&lt;br&gt;• Sau che:    Authenticate failed for user &amp;lt;REDACTED_USER&amp;gt; from &amp;lt;REDACTED_NET&amp;gt; with api_key=&amp;lt;REDACTED_SECRET&amp;gt; status=401 token_ttl=300&lt;br&gt;→ Che trọn vẹn USER, NET, API key &amp;amp; đồng bộ actor=&amp;lt;REDACTED_USER&amp;gt;; giữ nguyên 100% trường debug (status=401, token_ttl=300)." style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Segoe UI;fontSize=12;fontColor=#000000;align=center;verticalAlign=middle;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="252" width="1120" height="156" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

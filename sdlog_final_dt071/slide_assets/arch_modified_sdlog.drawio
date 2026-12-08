@@ -1,0 +1,95 @@
+<mxfile host="app.diagrams.net" agent="DT071" version="24.7.17">
+  <diagram id="sdlog-arch-bw" name="Baseline vs Modified SDLog (BW)">
+    <mxGraphModel dx="1200" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="So sánh kiến trúc: Baseline SDLog (Gốc) vs Modified SDLog (Đề xuất DT071)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=18;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="215" y="16" width="740" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- Group A: Baseline SDLog (Black & White) -->
+        <mxCell id="grpA" value="A. Baseline SDLog (Gốc — 124.06M params)" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;verticalAlign=top;spacingTop=10;fontFamily=Segoe UI;fontSize=14;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="60" y="70" width="440" height="510" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a1" value="Input Log Tokens (Whitespace + BPE)&lt;br&gt;[t1, t2, ..., tn]" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Segoe UI;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="100" y="130" width="360" height="66" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a2" value="CodeBERT Encoder (12 Transformer Layers)&lt;br&gt;Hidden size = 768" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Segoe UI;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="100" y="236" width="360" height="68" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a3" value="Dropout + Linear Classifier&lt;br&gt;(768 → 8 nhãn IOB)" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Segoe UI;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="100" y="344" width="360" height="66" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a4" value="Cross-Entropy Loss (đồng đều)&lt;br&gt;→ Nhạy cảm mất cân bằng ~87% lớp O" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Segoe UI;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="100" y="450" width="360" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ea1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.8;strokeColor=#000000;endArrow=classic;" edge="1" parent="1" source="a1" target="a2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.8;strokeColor=#000000;endArrow=classic;" edge="1" parent="1" source="a2" target="a3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.8;strokeColor=#000000;endArrow=classic;" edge="1" parent="1" source="a3" target="a4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Group B: Modified SDLog (Black & White) -->
+        <mxCell id="grpB" value="B. Modified SDLog (DT071 — 126.56M params, +2.01%)" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;verticalAlign=top;spacingTop=10;fontFamily=Segoe UI;fontSize=14;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="540" y="70" width="560" height="510" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b1" value="Input Log Tokens (LogHub hoặc JSON App Log)" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Segoe UI;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="570" y="120" width="420" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b2" value="CodeBERT Encoder (12 layers, 768-dim)  [seq_out]" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Segoe UI;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="570" y="200" width="420" height="58" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b3" value="Residual BiLSTM (256×2, fp32 pack_padded)&lt;br&gt;+ Linear Projection (512 → 768)" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Segoe UI;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="570" y="286" width="420" height="66" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b4" value="Residual Add + LayerNorm(seq_out + proj(h))" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Segoe UI;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="570" y="380" width="420" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b5" value="Linear Classifier (8 → 9 nhãn: + B-SECRET)&lt;br&gt;Class-Weighted Focal Loss (γ=1.5, w_O=1, w_sens=2.5, w_sec=3.0)" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Segoe UI;fontSize=12;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="570" y="462" width="420" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eb1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.8;strokeColor=#000000;endArrow=classic;" edge="1" parent="1" source="b1" target="b2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.8;strokeColor=#000000;endArrow=classic;" edge="1" parent="1" source="b2" target="b3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.8;strokeColor=#000000;endArrow=classic;" edge="1" parent="1" source="b3" target="b4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.8;strokeColor=#000000;endArrow=classic;" edge="1" parent="1" source="b4" target="b5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Clean Orthogonal Residual Skip (No crossing lines) -->
+        <mxCell id="skip" value="Residual&lt;br&gt;Skip" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;dashPattern=4 3;endArrow=classic;html=1;strokeWidth=1.8;strokeColor=#000000;fontFamily=Segoe UI;fontSize=11;fontStyle=1;fontColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="b2" target="b4">
+          <mxGeometry x="0" y="18" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1045" y="229" />
+              <mxPoint x="1045" y="407" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
